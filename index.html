@@ -590,7 +590,7 @@ if (new URLSearchParams(location.search).has('tv')) {
 
 /* TEST DU DECLENCHEMENT AUTOMATIQUE */
 if (isTV) {
-  const heureTest = new Date(2026, 10, 28, 23, 35, 0);
+  const heureTest = new Date(2027, 0, 1, 0, 0, 0);
   const heureDepart = heureTest.getTime() - 33000;
 
   const surveillanceTest = setInterval(function() {
