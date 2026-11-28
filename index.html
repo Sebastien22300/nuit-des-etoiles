@@ -495,6 +495,10 @@ if (cmd.action === 'Défilé des VIP') {
     defileVIP();
     return;
 }
+    if (cmd.action === 'Gangnam Style') {
+    lancerGangnamStyle();
+    return;
+}
     const message = document.createElement('div');
 
     message.style.cssText =
@@ -603,5 +607,46 @@ if (isTV) {
     }
   }, 200);
 }
-</script>
+/* ANIMATION GANGNAM STYLE */
+
+function lancerGangnamStyle() {
+  if (document.getElementById('gangnamScreen')) return;
+
+  const ecran = document.createElement('div');
+  ecran.id = 'gangnamScreen';
+
+  ecran.style.cssText = `
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:99999;
+    background:#08091c url('Gangnam_Style.png')
+    center center / contain no-repeat;
+    overflow:hidden;
+  `;
+
+  const musique = new Audio('Gangnam_Style.mp3');
+
+  function terminer() {
+    clearTimeout(securite);
+    musique.pause();
+    ecran.remove();
+  }
+
+  const securite = setTimeout(terminer, 45000);
+
+  musique.onplaying = function() {
+    if (!ecran.parentNode) {
+      document.body.appendChild(ecran);
+      ajouterEtoiles(ecran);
+    }
+  };
+
+  musique.onended = terminer;
+  musique.onerror = terminer;
+
+  musique.play().catch(terminer);
+}</script>
 </body></html>
