@@ -503,7 +503,11 @@ if (cmd.action === 'Défilé des VIP') {
     lancerRoueDestin(cmd);
     return;
 }
-   if (cmd.action === 'Retour accueil') {
+if (cmd.action === 'Karaoké surprise') {
+    lancerKaraoke('femme');
+    return;
+}
+    if (cmd.action === 'Retour accueil') {
     window.location.reload();
     return;
 }
@@ -1070,5 +1074,231 @@ await musiqueRoue.play().catch(function(e) {
   });
 
 }
+
+/* KARAOKE SURPRISE */
+
+const chansonsKaraoke = {
+  femme: {
+    titre: "Femme que j'aime",
+    artiste: "Jean-Luc Lahaye",
+    fichier: "Karaoke_Femme.mp3",
+    paroles: [
+      [9, "Femme, femme, simplement j'te dis"],
+      [17, "Que j't'aime, j't'aime"],
+      [21.5, "T'es comme un soleil qui brille"],
+      [27, "Dans mes nuits"],
+      [30, "Et je prends racine en toi"],
+      [33.8, "Femme, femme, j'te dédie ces mots"],
+      [41.5, "A toi, rien qu'à toi"],
+      [46, "Et ils te diront, comment du néant"],
+      [54.8, "Tu as fait un homme de moi"],
+      [67, "Silence on tourne, lumières caméras"],
+      [75, "Juste quelques plans en douceur"],
+      [81.8, "N'aie pas le trac, j'suis près de toi"],
+      [89.8, "On s'ra si beaux en couleur"],
+      [97.2, "Femme, femme, simplement j'te dis"],
+      [104.8, "Que j't'aime, j't'aime"],
+      [110.2, "T'es le feu qui brûle"],
+      [113.5, "Et j'dors, dans ton corps"],
+      [119, "Pour me réchauffer en toi"],
+      [121, "Oh femme, femme, j'te dédie ces mots"],
+      [129.2, "A toi, rien qu'à toi"],
+      [135, "T'es comme un soleil qui brille"],
+      [139.8, "Dans mes nuits"],
+      [143, "Et je prends racine en toi"],
+      [146, "Femme, femme, star de mes films secrets"],
+      [157.8, "Tu sais j't'aime, j't'aime"],
+      [166, "Et j'dors dans ton corps"],
+      [175, "Femme, femme, j'te dédie ces mots"],
+      [182.5, "A toi, rien qu'à toi"],
+      [188, "T'es comme un soleil qui brille"],
+      [192, "Dans mes nuits"],
+      [196, "Simplement j'te dis"],
+      [198.8, "Que j't'aime, j't'aime"],
+      [206.8, "Et j'dors, dans ton corps"],
+      [215, "Femme que j'aime"]
+    ]
+  }
+};
+
+async function lancerKaraoke(cle = 'femme') {
+
+  if (document.getElementById('karaokeScreen')) return;
+
+  const chanson = chansonsKaraoke[cle];
+  if (!chanson) return;
+
+  const ecran = document.createElement('div');
+  ecran.id = 'karaokeScreen';
+
+  ecran.style.cssText = `
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:99999;
+    background:#08091c url('Karaoke.png') center center / contain no-repeat;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    text-align:center;
+  `;
+
+  const titre = document.createElement('div');
+  titre.textContent = chanson.titre;
+  titre.style.cssText = `
+    position:absolute;
+    top:32%;
+    width:100%;
+    color:#FFD700;
+    font-size:5vh;
+    font-weight:bold;
+    text-shadow:0 0 15px #D4AF37;
+  `;
+
+  const artiste = document.createElement('div');
+  artiste.textContent = chanson.artiste;
+  artiste.style.cssText = `
+    position:absolute;
+    top:39%;
+    width:100%;
+    color:white;
+    font-size:3.5vh;
+  `;
+
+  const zone = document.createElement('div');
+  zone.style.cssText = `
+    position:absolute;
+    top:49%;
+    left:17%;
+    width:66%;
+    color:white;
+    font-weight:bold;
+    font-size:5vh;
+    line-height:1.4;
+  `;
+
+  const ligne = document.createElement('div');
+  ligne.style.cssText = `
+    position:relative;
+    display:inline-block;
+    white-space:pre-wrap;
+  `;
+
+  const blanc = document.createElement('div');
+  blanc.style.color = 'white';
+
+  const dore = document.createElement('div');
+  dore.style.cssText = `
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    color:#FFD700;
+    clip-path:inset(0 100% 0 0);
+    text-shadow:0 0 8px #D4AF37;
+  `;
+
+  const suivante = document.createElement('div');
+  suivante.style.cssText = `
+    margin-top:3vh;
+    color:white;
+    font-size:4.5vh;
+  `;
+
+  ligne.appendChild(blanc);
+  ligne.appendChild(dore);
+  zone.appendChild(ligne);
+  zone.appendChild(suivante);
+
+  ecran.appendChild(titre);
+  ecran.appendChild(artiste);
+  ecran.appendChild(zone);
+  document.body.appendChild(ecran);
+
+  const musique = new Audio(chanson.fichier);
+  musique.preload = 'auto';
+
+  let animation = 0;
+  let termine = false;
+
+  function terminer() {
+    if (termine) return;
+    termine = true;
+    cancelAnimationFrame(animation);
+    musique.pause();
+    ecran.remove();
+  }
+
+  musique.onended = terminer;
+  musique.onerror = terminer;
+
+  blanc.textContent = 'Préparez-vous !';
+
+  try {
+    await musique.play();
+  } catch (e) {
+    terminer();
+    return;
+  }
+
+  function synchroniser() {
+
+    if (!ecran.parentNode || termine) {
+      terminer();
+      return;
+    }
+
+    const temps = musique.currentTime;
+    const paroles = chanson.paroles;
+
+    let index = -1;
+
+    for (let i = 0; i < paroles.length; i++) {
+      if (temps >= paroles[i][0]) {
+        index = i;
+      } else {
+        break;
+      }
+    }
+
+    if (index === -1) {
+
+      blanc.textContent = 'Préparez-vous !';
+      dore.textContent = '';
+      suivante.textContent = paroles[0][1];
+
+    } else {
+
+      const debut = paroles[index][0];
+
+      const fin = index + 1 < paroles.length
+        ? paroles[index + 1][0]
+        : debut + 5;
+
+      const progression = Math.max(0,
+        Math.min(100,
+          (temps - debut) / (fin - debut) * 100
+        )
+      );
+
+      blanc.textContent = paroles[index][1];
+      dore.textContent = paroles[index][1];
+
+      dore.style.clipPath =
+        'inset(0 ' + (100 - progression) + '% 0 0)';
+
+      suivante.textContent =
+        index + 1 < paroles.length
+          ? paroles[index + 1][1]
+          : '';
+    }
+
+    animation = requestAnimationFrame(synchroniser);
+  }
+
+  synchroniser();
+}
+
 </script>
 </body></html>
