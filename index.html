@@ -924,7 +924,7 @@ await musiqueRoue.play().catch(function(e) {
   : musiqueRoue.currentTime*1000;
 
     const progression = Math.max(
-      0,Math.min(1,temps/13000)
+      0,Math.min(1,temps/7000)
     );
 
     const douceur = progression*progression*
@@ -932,7 +932,7 @@ await musiqueRoue.play().catch(function(e) {
 
     dessiner(rotationFinale*douceur);
 
-    if (temps < 13000) {
+    if (temps < 7000) {
       requestAnimationFrame(animer);
     }
 
@@ -948,7 +948,7 @@ await musiqueRoue.play().catch(function(e) {
     return;
   }
 
-  if (musiqueRoue.currentTime < 19 && !musiqueRoue.ended && !musiqueRoue.paused) return;
+  if (musiqueRoue.currentTime < 7.3 && !musiqueRoue.ended && !musiqueRoue.paused) return;
 
   clearInterval(surveillanceRoue);
 
