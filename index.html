@@ -712,7 +712,7 @@ function lancerRoueDestin(cmd) {
   `;
 
   const support = document.createElement('div');
-  const dimension = Math.round(window.innerHeight * 0.60);
+  const dimension = Math.round(window.innerHeight * 0.72);
 
   support.style.cssText = `
     position:absolute;
@@ -725,8 +725,8 @@ function lancerRoueDestin(cmd) {
   `;
 
   const roue = document.createElement('canvas');
-  roue.width = 1000;
-  roue.height = 1000;
+  roue.width = 600;
+  roue.height = 600;
 
   roue.style.cssText = `
     display:block;
@@ -735,6 +735,7 @@ function lancerRoueDestin(cmd) {
   `;
 
   const ctx = roue.getContext('2d');
+  ctx.scale(0.6, 0.6);
   const angle = 2 * Math.PI / nombre;
   const photos = [];
 
