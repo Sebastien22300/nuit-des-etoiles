@@ -503,6 +503,10 @@ if (cmd.action === 'Défilé des VIP') {
     lancerRoueDestin(cmd);
     return;
 }
+   if (cmd.action === 'Retour accueil') {
+    window.location.reload();
+    return;
+}
     const message = document.createElement('div');
 
     message.style.cssText =
