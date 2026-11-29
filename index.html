@@ -683,7 +683,57 @@ ecran.appendChild(ve);
 async function lancerRoueDestin(cmd) {
 
   if (document.getElementById('roueScreen')) return;
+/* ANNONCE DU DEFI AVANT LA ROUE */
 
+if (document.getElementById('annonceDefi')) return;
+
+if (cmd.defi && cmd.defi.trim()) {
+
+  const annonce = document.createElement('div');
+  annonce.id = 'annonceDefi';
+
+  annonce.style.cssText = `
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:99999;
+    background:#08091c url('Defi_Destin.png')
+    center center / contain no-repeat;
+    overflow:hidden;
+  `;
+
+  const texteDefi = document.createElement('div');
+
+  texteDefi.textContent = cmd.defi;
+
+  texteDefi.style.cssText = `
+    position:absolute;
+    left:50%;
+    top:54%;
+    transform:translate(-50%,-50%);
+    width:78%;
+    text-align:center;
+    color:white;
+    font-family:Arial,sans-serif;
+    font-size:7vh;
+    font-weight:900;
+    text-shadow:0 0 15px #D4AF37;
+    overflow-wrap:break-word;
+  `;
+
+  annonce.appendChild(texteDefi);
+  document.body.appendChild(annonce);
+
+  ajouterEtoiles(annonce);
+
+  await new Promise(resolve => setTimeout(resolve, 5000));
+
+  annonce.remove();
+}
+
+/* FIN DE L'ANNONCE DU DEFI */
   const participants = people.slice();
   const nombre = participants.length;
   if (!nombre) return;
