@@ -919,10 +919,12 @@ await musiqueRoue.play().catch(function(e) {
 
     if (!ecran.parentNode) return;
 
-    const temps = Date.now()-debutAnimation;
+  const temps = musiqueRoue.paused
+  ? Date.now()-debutAnimation
+  : musiqueRoue.currentTime*1000;
 
     const progression = Math.max(
-      0,Math.min(1,(temps-2000)/11000)
+      0,Math.min(1,temps/13000)
     );
 
     const douceur = progression*progression*
