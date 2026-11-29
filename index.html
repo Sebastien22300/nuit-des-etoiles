@@ -499,6 +499,10 @@ if (cmd.action === 'Défilé des VIP') {
     lancerGangnamStyle();
     return;
 }
+    if (cmd.action === 'Roue du Destin') {
+    lancerRoueDestin(cmd);
+    return;
+}
     const message = document.createElement('div');
 
     message.style.cssText =
@@ -673,5 +677,232 @@ ecran.appendChild(ve);
   musique.onerror = terminer;
 
   musique.play().catch(terminer);
-}</script>
+}
+/* ROUE DU DESTIN */
+
+function lancerRoueDestin(cmd) {
+
+  if (document.getElementById('roueScreen')) return;
+
+  const participants = people.slice();
+  const nombre = participants.length;
+  if (!nombre) return;
+
+  let gagnant = participants.findIndex(
+    p => p.id === cmd.vipId
+  );
+
+  if (gagnant < 0) {
+    gagnant = Math.floor(Math.random() * nombre);
+  }
+
+  const ecran = document.createElement('div');
+  ecran.id = 'roueScreen';
+
+  ecran.style.cssText = `
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:99999;
+    background:#08091c url('Roue_Destin.png')
+    center center / contain no-repeat;
+    overflow:hidden;
+  `;
+
+  const support = document.createElement('div');
+
+  support.style.cssText = `
+    position:absolute;
+    left:61%;
+    top:55%;
+    width:70vh;
+    height:70vh;
+    transform:translate(-50%,-50%);
+  `;
+
+  const roue = document.createElement('canvas');
+  roue.width = 1000;
+  roue.height = 1000;
+
+  roue.style.cssText = `
+    width:100%;
+    height:100%;
+    transition:transform 10s cubic-bezier(0.12,0.65,0.12,1);
+  `;
+
+  const ctx = roue.getContext('2d');
+  const angle = 2 * Math.PI / nombre;
+
+  participants.forEach((p, i) => {
+
+    const debut = i * angle - Math.PI / 2 - angle / 2;
+    const fin = debut + angle;
+    const milieu = debut + angle / 2;
+
+    ctx.beginPath();
+    ctx.moveTo(500,500);
+    ctx.arc(500,500,480,debut,fin);
+    ctx.closePath();
+
+    ctx.fillStyle = i % 2 === 0
+      ? '#D4AF37' : '#541080';
+
+    ctx.fill();
+    ctx.strokeStyle = '#FFE59A';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    const x = 500 + Math.cos(milieu) * 350;
+    const y = 500 + Math.sin(milieu) * 350;
+
+    const photo = new Image();
+
+    photo.onload = function() {
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x,y,82,0,Math.PI*2);
+      ctx.clip();
+
+      const taille = Math.min(
+        photo.width, photo.height
+      );
+
+      ctx.drawImage(
+        photo,
+        (photo.width-taille)/2,
+        (photo.height-taille)/2,
+        taille,taille,
+        x-82,y-82,164,164
+      );
+
+      ctx.restore();
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(x,y,82,0,Math.PI*2);
+      ctx.stroke();
+
+      ctx.font = 'bold 25px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(x-85,y+87,170,38);
+      ctx.fillStyle = '#FFD700';
+      ctx.fillText(p.name,x,y+114,160);
+    };
+
+    photo.src = p.photo;
+
+  });
+
+  ctx.beginPath();
+  ctx.arc(500,500,480,0,Math.PI*2);
+  ctx.strokeStyle = '#FFD700';
+  ctx.lineWidth = 25;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(500,500,85,0,Math.PI*2);
+  ctx.fillStyle = '#111111';
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  ctx.font = '90px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFD700';
+  ctx.fillText('★',500,530);
+
+  const fleche = document.createElement('div');
+  fleche.textContent = '▼';
+
+  fleche.style.cssText = `
+    position:absolute;
+    top:-5%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:7vh;
+    color:#FFD700;
+    text-shadow:0 0 15px white;
+    z-index:5;
+  `;
+
+  support.appendChild(roue);
+  support.appendChild(fleche);
+  ecran.appendChild(support);
+  document.body.appendChild(ecran);
+
+  setTimeout(function() {
+
+    const rotation = 360 * 7
+      + (360 - gagnant * 360 / nombre) % 360;
+
+    roue.style.transform =
+      'rotate(' + rotation + 'deg)';
+
+  },1500);
+
+  setTimeout(function() {
+
+    if (!ecran.parentNode) return;
+
+    const vip = participants[gagnant];
+
+    support.style.display = 'none';
+
+    const resultat = document.createElement('div');
+
+    resultat.style.cssText = `
+      position:absolute;
+      left:61%;
+      top:55%;
+      width:65%;
+      transform:translate(-50%,-50%);
+      text-align:center;
+      color:#FFD700;
+      font-family:Arial,sans-serif;
+    `;
+
+    const portrait = document.createElement('img');
+    portrait.src = vip.photo;
+
+    portrait.style.cssText = `
+      height:40vh;
+      max-width:80%;
+      object-fit:contain;
+      border:5px solid gold;
+      border-radius:20px;
+      box-shadow:0 0 40px gold;
+    `;
+
+    const nom = document.createElement('div');
+    nom.textContent = vip.nick || vip.name;
+    nom.style.cssText =
+      'font-size:5vh;font-weight:bold;margin:15px;';
+
+    const texte = document.createElement('div');
+    texte.textContent = cmd.defi ||
+      "LE DESTIN T'A CHOISI !";
+
+    texte.style.cssText =
+      'font-size:4vh;color:white;font-weight:bold;';
+
+    resultat.appendChild(portrait);
+    resultat.appendChild(nom);
+    resultat.appendChild(texte);
+    ecran.appendChild(resultat);
+
+    ajouterEtoiles(ecran);
+
+  },12000);
+
+  ecran.addEventListener('click',function() {
+    ecran.remove();
+  });
+
+}
+</script>
 </body></html>
