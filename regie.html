@@ -175,7 +175,7 @@ footer {
     TOUS SUR LA PISTE
   </button>
 
-  <button class="action" onclick="commande('Roue du Destin')">
+  <button class="action" onclick="ouvrirRoueDestin()">
     <span class="emoji">🎡</span>
     ROUE DU DESTIN
   </button>
@@ -321,7 +321,7 @@ async function connecter() {
   }
 }
 
-async function commande(nom) {
+async function commande(nom, vipId = null, defi = '') {
 
   if (!token || Date.now() >= expiration) {
     token = null;
@@ -342,7 +342,9 @@ async function commande(nom) {
         method: 'PUT',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({
-          action: nom,
+        action: nom,
+vipId: vipId,
+defi: defi,
           timestamp: {'.sv':'timestamp'}
         })
       }
