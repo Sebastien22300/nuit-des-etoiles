@@ -680,7 +680,7 @@ ecran.appendChild(ve);
 }
 /* ROUE DU DESTIN */
 
-function lancerRoueDestin(cmd) {
+async function lancerRoueDestin(cmd) {
 
   if (document.getElementById('roueScreen')) return;
 
@@ -908,7 +908,7 @@ function lancerRoueDestin(cmd) {
     + ((nombre-gagnant)%nombre)*angle;
 const musiqueRoue = new Audio('Roue_Destin.mp3');
 musiqueRoue.volume = 1;
-musiqueRoue.play().catch(function(e) {
+await musiqueRoue.play().catch(function(e) {
   console.warn('Audio roue :', e);
 });
   const debutAnimation = Date.now();
