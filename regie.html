@@ -360,6 +360,166 @@ defi: defi,
     message.textContent = 'Erreur : commande non envoyée';
   }
 }
+/* MENU SECRET DE LA ROUE DU DESTIN */
+
+function ouvrirRoueDestin() {
+
+  if (document.getElementById('menuRoue')) return;
+
+  const menu = document.createElement('div');
+  menu.id = 'menuRoue';
+
+  menu.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,0.92);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+  `;
+
+  menu.innerHTML = `
+    <div style="
+      width:100%;
+      max-width:400px;
+      max-height:90vh;
+      overflow:auto;
+      box-sizing:border-box;
+      background:#15101d;
+      border:2px solid #D4AF37;
+      border-radius:20px;
+      padding:20px;
+      color:#FFD700;
+      font-family:Arial,sans-serif;
+      box-shadow:0 0 25px #806020;
+    ">
+
+      <h2 style="text-align:center;">
+        ★ ROUE DU DESTIN ★
+      </h2>
+
+      <p style="text-align:center;">
+        RÉGIE SECRÈTE
+      </p>
+
+      <label>Mode de sélection</label>
+
+      <select id="modeRoue" style="
+        width:100%;
+        padding:14px;
+        margin:10px 0;
+        background:#222;
+        color:gold;
+        border:1px solid gold;
+        border-radius:10px;
+        font-size:16px;
+      ">
+        <option value="random">
+          🎲 Tirage aléatoire
+        </option>
+        <option value="secret">
+          🤫 VIP choisi secrètement
+        </option>
+      </select>
+
+      <select id="vipRoue" style="
+        display:none;
+        width:100%;
+        padding:14px;
+        margin-bottom:15px;
+        background:#222;
+        color:gold;
+        border:1px solid gold;
+        border-radius:10px;
+        font-size:16px;
+      ">
+        <option value="01">Christelle</option>
+        <option value="02">Venaïg</option>
+        <option value="03">Yoyo</option>
+        <option value="04">Fred</option>
+        <option value="05">Vanessa</option>
+        <option value="06">Sébastien</option>
+        <option value="07">Flo</option>
+        <option value="08">Nono</option>
+        <option value="09">Yamis</option>
+      </select>
+
+      <label>Défi facultatif</label>
+
+      <textarea id="defiRoue"
+        placeholder="Saisir un défi..."
+        style="
+          width:100%;
+          box-sizing:border-box;
+          height:85px;
+          padding:12px;
+          margin:10px 0;
+          background:#222;
+          color:white;
+          border:1px solid gold;
+          border-radius:10px;
+          font-size:16px;
+        "></textarea>
+
+      <button id="lancerMenuRoue" style="
+        width:100%;
+        padding:18px;
+        background:linear-gradient(135deg,#FFE9A0,#D4AF37);
+        color:black;
+        font-weight:bold;
+        font-size:18px;
+        border:0;
+        border-radius:12px;
+        margin-top:10px;
+      ">
+        ★ LANCER LA ROUE ★
+      </button>
+
+      <button id="fermerMenuRoue" style="
+        width:100%;
+        padding:14px;
+        background:transparent;
+        color:gold;
+        border:1px solid gold;
+        border-radius:12px;
+        margin-top:12px;
+      ">
+        ANNULER
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(menu);
+
+  const mode = document.getElementById('modeRoue');
+  const vip = document.getElementById('vipRoue');
+
+  mode.onchange = function() {
+    vip.style.display =
+      mode.value === 'secret' ? 'block' : 'none';
+  };
+
+  document.getElementById('lancerMenuRoue').onclick = function() {
+
+    const vipId =
+      mode.value === 'secret' ? vip.value : null;
+
+    const defi =
+      document.getElementById('defiRoue').value.trim();
+
+    menu.remove();
+
+    commande('Roue du Destin', vipId, defi);
+  };
+
+  document.getElementById('fermerMenuRoue').onclick = function() {
+    menu.remove();
+  };
+
+}
 </script>
 
 </body>
