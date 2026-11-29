@@ -907,7 +907,7 @@ async function lancerRoueDestin(cmd) {
   const rotationFinale = Math.PI*6
     + ((nombre-gagnant)%nombre)*angle;
   dessiner(0);
-await new Promise(resolve => setTimeout(resolve, 2000));
+await new Promise(resolve => setTimeout(resolve, 500));
 const musiqueRoue = new Audio('Roue_Destin.mp3');
 musiqueRoue.volume = 1;
 await musiqueRoue.play().catch(function(e) {
