@@ -906,7 +906,11 @@ function lancerRoueDestin(cmd) {
 
   const rotationFinale = Math.PI*6
     + ((nombre-gagnant)%nombre)*angle;
-
+const musiqueRoue = new Audio('Roue_Destin.mp3');
+musiqueRoue.volume = 1;
+musiqueRoue.play().catch(function(e) {
+  console.warn('Audio roue :', e);
+});
   const debutAnimation = Date.now();
 
   function animer() {
