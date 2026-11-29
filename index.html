@@ -927,8 +927,7 @@ await musiqueRoue.play().catch(function(e) {
       0,Math.min(1,temps/7000)
     );
 
-    const douceur = progression*progression*
-      (3-2*progression);
+   const douceur = 1 - Math.pow(1 - progression, 2);
 
     dessiner(rotationFinale*douceur);
 
