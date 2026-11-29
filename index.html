@@ -712,14 +712,16 @@ function lancerRoueDestin(cmd) {
   `;
 
   const support = document.createElement('div');
+  const dimension = Math.round(window.innerHeight * 0.72);
 
   support.style.cssText = `
     position:absolute;
     left:61%;
     top:55%;
-    width:70vh;
-    height:70vh;
-    transform:translate(-50%,-50%);
+    width:${dimension}px;
+    height:${dimension}px;
+    margin-left:${-dimension/2}px;
+    margin-top:${-dimension/2}px;
   `;
 
   const roue = document.createElement('canvas');
@@ -727,101 +729,167 @@ function lancerRoueDestin(cmd) {
   roue.height = 1000;
 
   roue.style.cssText = `
+    display:block;
     width:100%;
     height:100%;
-    transition:transform 10s cubic-bezier(0.12,0.65,0.12,1);
   `;
 
   const ctx = roue.getContext('2d');
   const angle = 2 * Math.PI / nombre;
+  const photos = [];
 
-  participants.forEach((p, i) => {
+  participants.forEach(function(p,i) {
+    const img = new Image();
+    img.onload = function() {
+      photos[i] = img;
+    };
+    img.src = p.photo;
+  });
 
-    const debut = i * angle - Math.PI / 2 - angle / 2;
-    const fin = debut + angle;
-    const milieu = debut + angle / 2;
+  function dessiner(rotation) {
 
-    ctx.beginPath();
-    ctx.moveTo(500,500);
-    ctx.arc(500,500,480,debut,fin);
-    ctx.closePath();
+    ctx.clearRect(0,0,1000,1000);
+    ctx.save();
+    ctx.translate(500,500);
+    ctx.rotate(rotation);
 
-    ctx.fillStyle = i % 2 === 0
-      ? '#D4AF37' : '#541080';
+    participants.forEach(function(p,i) {
 
-    ctx.fill();
-    ctx.strokeStyle = '#FFE59A';
-    ctx.lineWidth = 5;
-    ctx.stroke();
+      const debut = i*angle-Math.PI/2-angle/2;
+      const fin = debut+angle;
+      const milieu = debut+angle/2;
 
-    const x = 500 + Math.cos(milieu) * 350;
-    const y = 500 + Math.sin(milieu) * 350;
+      const degrade = ctx.createRadialGradient(
+        0,0,40,0,0,465
+      );
 
-    const photo = new Image();
+      if (i%3 === 0) {
+        degrade.addColorStop(0,'#614000');
+        degrade.addColorStop(0.65,'#D4AF37');
+        degrade.addColorStop(1,'#FFE9A0');
+      } else if (i%3 === 1) {
+        degrade.addColorStop(0,'#170925');
+        degrade.addColorStop(0.7,'#65259A');
+        degrade.addColorStop(1,'#310C50');
+      } else {
+        degrade.addColorStop(0,'#383040');
+        degrade.addColorStop(1,'#080810');
+      }
 
-    photo.onload = function() {
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.arc(0,0,455,debut,fin);
+      ctx.closePath();
+      ctx.fillStyle = degrade;
+      ctx.fill();
+      ctx.strokeStyle = '#EAC65C';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      const x = Math.cos(milieu)*335;
+      const y = Math.sin(milieu)*335;
 
       ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(-rotation);
+
       ctx.beginPath();
-      ctx.arc(x,y,82,0,Math.PI*2);
-      ctx.clip();
+      ctx.arc(0,0,78,0,Math.PI*2);
+      ctx.fillStyle = '#171020';
+      ctx.fill();
 
-      const taille = Math.min(
-        photo.width, photo.height
-      );
+      if (photos[i]) {
 
-      ctx.drawImage(
-        photo,
-        (photo.width-taille)/2,
-        (photo.height-taille)/2,
-        taille,taille,
-        x-82,y-82,164,164
-      );
+        const img = photos[i];
+        const taille = Math.min(
+          img.width,img.height
+        );
 
-      ctx.restore();
+        ctx.save();
+        ctx.clip();
 
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(x,y,82,0,Math.PI*2);
+        ctx.drawImage(
+          img,
+          (img.width-taille)/2,
+          (img.height-taille)/2,
+          taille,taille,
+          -78,-78,156,156
+        );
+
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = '#FFE29A';
+      ctx.lineWidth = 6;
       ctx.stroke();
+
+      ctx.fillStyle = '#100B18';
+      ctx.fillRect(-82,82,164,34);
 
       ctx.font = 'bold 25px Arial';
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#111111';
-      ctx.fillRect(x-85,y+87,170,38);
       ctx.fillStyle = '#FFD700';
-      ctx.fillText(p.name,x,y+114,160);
-    };
+      ctx.fillText(p.name,0,107,155);
 
-    photo.src = p.photo;
+      ctx.restore();
 
-  });
+    });
 
-  ctx.beginPath();
-  ctx.arc(500,500,480,0,Math.PI*2);
-  ctx.strokeStyle = '#FFD700';
-  ctx.lineWidth = 25;
-  ctx.stroke();
+    ctx.restore();
 
-  ctx.beginPath();
-  ctx.arc(500,500,85,0,Math.PI*2);
-  ctx.fillStyle = '#111111';
-  ctx.fill();
-  ctx.lineWidth = 8;
-  ctx.stroke();
+    /* COURONNE DOREE FIXE */
 
-  ctx.font = '90px Arial';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#FFD700';
-  ctx.fillText('★',500,530);
+    const or = ctx.createLinearGradient(
+      0,0,1000,1000
+    );
+
+    or.addColorStop(0,'#FFF1B0');
+    or.addColorStop(0.4,'#D4AF37');
+    or.addColorStop(0.7,'#805000');
+    or.addColorStop(1,'#FFE9A0');
+
+    ctx.beginPath();
+    ctx.arc(500,500,473,0,Math.PI*2);
+    ctx.strokeStyle = or;
+    ctx.lineWidth = 40;
+    ctx.stroke();
+
+    for (let i=0;i<48;i++) {
+
+      const a = i*Math.PI*2/48;
+      const x = 500+473*Math.cos(a);
+      const y = 500+473*Math.sin(a);
+
+      ctx.beginPath();
+      ctx.arc(x,y,7,0,Math.PI*2);
+      ctx.fillStyle = '#FFF5C0';
+      ctx.fill();
+
+    }
+
+    /* ETOILE CENTRALE FIXE */
+
+    ctx.beginPath();
+    ctx.arc(500,500,83,0,Math.PI*2);
+    ctx.fillStyle = '#120B20';
+    ctx.fill();
+    ctx.strokeStyle = '#FFD700';
+    ctx.lineWidth = 9;
+    ctx.stroke();
+
+    ctx.font = '90px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#FFD700';
+    ctx.fillText('★',500,532);
+
+  }
 
   const fleche = document.createElement('div');
   fleche.textContent = '▼';
 
   fleche.style.cssText = `
     position:absolute;
-    top:-5%;
+    top:-4%;
     left:50%;
     transform:translateX(-50%);
     font-size:7vh;
@@ -835,22 +903,41 @@ function lancerRoueDestin(cmd) {
   ecran.appendChild(support);
   document.body.appendChild(ecran);
 
-  setTimeout(function() {
+  const rotationFinale = Math.PI*6
+    + ((nombre-gagnant)%nombre)*angle;
 
-    const rotation = 360 * 7
-      + (360 - gagnant * 360 / nombre) % 360;
+  const debutAnimation = Date.now();
 
-    roue.style.transform =
-      'rotate(' + rotation + 'deg)';
+  function animer() {
 
-  },1500);
+    if (!ecran.parentNode) return;
+
+    const temps = Date.now()-debutAnimation;
+
+    const progression = Math.max(
+      0,Math.min(1,(temps-2000)/11000)
+    );
+
+    const douceur = progression*progression*
+      (3-2*progression);
+
+    dessiner(rotationFinale*douceur);
+
+    if (temps < 13000) {
+      requestAnimationFrame(animer);
+    }
+
+  }
+
+  animer();
+
+  /* REVELATION DU VIP */
 
   setTimeout(function() {
 
     if (!ecran.parentNode) return;
 
     const vip = participants[gagnant];
-
     support.style.display = 'none';
 
     const resultat = document.createElement('div');
@@ -859,7 +946,7 @@ function lancerRoueDestin(cmd) {
       position:absolute;
       left:61%;
       top:55%;
-      width:65%;
+      width:68%;
       transform:translate(-50%,-50%);
       text-align:center;
       color:#FFD700;
@@ -870,25 +957,34 @@ function lancerRoueDestin(cmd) {
     portrait.src = vip.photo;
 
     portrait.style.cssText = `
-      height:40vh;
-      max-width:80%;
+      height:60vh;
+      max-width:90%;
       object-fit:contain;
       border:5px solid gold;
       border-radius:20px;
-      box-shadow:0 0 40px gold;
+      box-shadow:0 0 35px gold;
     `;
 
     const nom = document.createElement('div');
     nom.textContent = vip.nick || vip.name;
-    nom.style.cssText =
-      'font-size:5vh;font-weight:bold;margin:15px;';
+
+    nom.style.cssText = `
+      font-size:6vh;
+      font-weight:900;
+      margin:5px;
+      text-shadow:0 0 15px #D4AF37;
+    `;
 
     const texte = document.createElement('div');
+
     texte.textContent = cmd.defi ||
       "LE DESTIN T'A CHOISI !";
 
-    texte.style.cssText =
-      'font-size:4vh;color:white;font-weight:bold;';
+    texte.style.cssText = `
+      font-size:4vh;
+      color:white;
+      font-weight:bold;
+    `;
 
     resultat.appendChild(portrait);
     resultat.appendChild(nom);
@@ -897,7 +993,7 @@ function lancerRoueDestin(cmd) {
 
     ajouterEtoiles(ecran);
 
-  },12000);
+  },15000);
 
   ecran.addEventListener('click',function() {
     ecran.remove();
