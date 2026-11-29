@@ -622,11 +622,36 @@ function lancerGangnamStyle() {
     width:100%;
     height:100%;
     z-index:99999;
-    background:#08091c url('Gangnam_Style.gif')
+    background:#08091c url('Gangnam_Fond.png')
     center center / contain no-repeat;
     overflow:hidden;
   `;
+const fred = document.createElement('img');
+fred.src = 'Fred.gif';
+fred.style.cssText = `
+  position:absolute;
+  left:0%;
+  bottom:10%;
+  width:30%;
+  height:80%;
+  object-fit:contain;
+  pointer-events:none;
+`;
 
+const ve = document.createElement('img');
+ve.src = 'Ve.gif';
+ve.style.cssText = `
+  position:absolute;
+  right:0%;
+  bottom:10%;
+  width:30%;
+  height:80%;
+  object-fit:contain;
+  pointer-events:none;
+`;
+
+ecran.appendChild(fred);
+ecran.appendChild(ve);
   const musique = new Audio('Gangnam_Style.mp3');
 
   function terminer() {
