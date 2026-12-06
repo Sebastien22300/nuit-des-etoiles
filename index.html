@@ -711,24 +711,25 @@ function lancerAlexandrieAlexandra() {
     overflow:hidden;
   `;
 
-  function ajouterDanseur(fichier, gauche, largeur) {
-    const danseur = document.createElement('img');
-    danseur.src = fichier;
-    danseur.style.cssText = `
-      position:absolute;
-      left:${gauche};
-      bottom:10%;
-      width:${largeur};
-      height:65%;
-      object-fit:contain;
-      pointer-events:none;
-    `;
-    ecran.appendChild(danseur);
-  }
+  function ajouterDanseur(fichier, gauche, largeur, hauteur, bas) {
+  const danseur = document.createElement('img');
+  danseur.src = fichier;
+  danseur.style.cssText = `
+    position:absolute;
+    left:${gauche};
+    bottom:${bas};
+    width:${largeur};
+    height:${hauteur};
+    object-fit:contain;
+    pointer-events:none;
+    z-index:${fichier === 'yoyo2.gif' ? 3 : 2};
+  `;
+  ecran.appendChild(danseur);
+}
 
-  ajouterDanseur('Vaness.gif', '3%', '30%');
-  ajouterDanseur('yoyo2.gif', '35%', '30%');
-  ajouterDanseur('Christelle.gif', '67%', '30%');
+  ajouterDanseur('Vaness.gif', '24%', '23%', '55%', '13%');
+ajouterDanseur('yoyo2.gif', '38%', '34%', '80%', '5%');
+ajouterDanseur('Christelle.gif', '70%', '23%', '55%', '13%');
 
   const musique = new Audio(
     'Alexandrie_Alexandra.mp3'
