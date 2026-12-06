@@ -402,6 +402,10 @@ function ouvrirAnimationsMusicales() {
     <button id="animAlexandrie" style="width:100%;padding:17px;margin-bottom:20px;background:#D4AF37;color:#000;border:0;border-radius:10px;font-weight:bold;font-size:17px;">
       🪩 ALEXANDRIE ALEXANDRA<br><small>Yoyo, Vaness et Christelle</small>
     </button>
+    <button id="animWaka" style="width:100%;padding:17px;margin-bottom:20px;background:#D4AF37;color:#000;border:0;border-radius:12px;font-weight:bold;">
+  ⚽ WAKA WAKA
+  <small>Sébastien et Yamis</small>
+</button>
     <button id="fermerAnimations" style="width:100%;padding:13px;background:transparent;color:#FFD700;border:1px solid #D4AF37;border-radius:10px;font-size:16px;">
       ✕ FERMER
     </button>
@@ -414,7 +418,10 @@ function ouvrirAnimationsMusicales() {
     menu.remove();
     commande('Gangnam Style');
   };
-
+document.getElementById('animWaka').onclick = function() {
+  menu.remove();
+  commande('Waka Waka');
+};
   document.getElementById('animAlexandrie').onclick = function() {
     menu.remove();
     commande('Alexandrie Alexandra');
