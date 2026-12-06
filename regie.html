@@ -165,10 +165,12 @@ footer {
     DÉFILÉ DES VIP
   </button>
 
-  <button class="action" onclick="commande('Gangnam Style')">
-    <span class="emoji">🕺</span>
-    GANGNAM STYLE
-  </button>
+  
+<button class="action" onclick="ouvrirAnimationsMusicales()">
+  <span class="emoji">🪩</span>
+  ANIMATIONS MUSICALES
+</button>
+
 
   <button class="action" onclick="commande('Tous sur la piste')">
     <span class="emoji">📢</span>
@@ -357,6 +359,71 @@ defi: defi,
 }
 /* MENU SECRET DE LA ROUE DU DESTIN */
 
+
+/* MENU ANIMATIONS MUSICALES */
+function ouvrirAnimationsMusicales() {
+  if (document.getElementById('menuAnimations')) return;
+
+  const menu = document.createElement('div');
+  menu.id = 'menuAnimations';
+  menu.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,0.94);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    box-sizing:border-box;
+  `;
+
+  const panneau = document.createElement('div');
+  panneau.style.cssText = `
+    width:100%;
+    max-width:420px;
+    padding:25px 20px;
+    border:2px solid #D4AF37;
+    border-radius:18px;
+    background:linear-gradient(145deg,#16120a,#080808);
+    color:#FFD700;
+    text-align:center;
+    font-family:Arial,sans-serif;
+    box-sizing:border-box;
+  `;
+
+  panneau.innerHTML = `
+    <h2 style="margin:0 0 25px;color:#FFD700;">
+      🪩 ANIMATIONS MUSICALES
+    </h2>
+    <button id="animGangnam" style="width:100%;padding:17px;margin-bottom:12px;background:#D4AF37;color:#000;border:0;border-radius:10px;font-weight:bold;font-size:17px;">
+      🕺 GANGNAM STYLE<br><small>Fred et Vé</small>
+    </button>
+    <button id="animAlexandrie" style="width:100%;padding:17px;margin-bottom:20px;background:#D4AF37;color:#000;border:0;border-radius:10px;font-weight:bold;font-size:17px;">
+      🪩 ALEXANDRIE ALEXANDRA<br><small>Yoyo, Vaness et Christelle</small>
+    </button>
+    <button id="fermerAnimations" style="width:100%;padding:13px;background:transparent;color:#FFD700;border:1px solid #D4AF37;border-radius:10px;font-size:16px;">
+      ✕ FERMER
+    </button>
+  `;
+
+  menu.appendChild(panneau);
+  document.body.appendChild(menu);
+
+  document.getElementById('animGangnam').onclick = function() {
+    menu.remove();
+    commande('Gangnam Style');
+  };
+
+  document.getElementById('animAlexandrie').onclick = function() {
+    menu.remove();
+    commande('Alexandrie Alexandra');
+  };
+
+  document.getElementById('fermerAnimations').onclick = function() {
+    menu.remove();
+  };
+}
 function ouvrirRoueDestin() {
 
   if (document.getElementById('menuRoue')) return;
