@@ -876,10 +876,44 @@ function lancerSalsaDemon() {
   }
 
   musique.onplaying = function() {
-    if (!ecran.parentNode) {
-      document.body.appendChild(ecran);
+  if (!ecran.parentNode) {
+    document.body.appendChild(ecran);
+
+    // Étoiles rouge, orange et violet
+    for (let i = 0; i < 35; i++) {
+      const etoile = document.createElement('span');
+      const couleurs = ['#FF2020', '#FF4500', '#FF8C00', '#A020F0', '#D946EF'];
+      const couleur = couleurs[Math.floor(Math.random() * couleurs.length)];
+
+      etoile.textContent = '✦';
+      etoile.style.cssText = `
+        position:absolute;
+        left:${Math.random() * 100}%;
+        top:${Math.random() * 100}%;
+        font-size:${5 + Math.random() * 9}px;
+        color:${couleur};
+        text-shadow:0 0 8px ${couleur},0 0 18px ${couleur};
+        pointer-events:none;
+        z-index:20;
+        animation:scintillementSalsa ${1 + Math.random() * 2}s ease-in-out infinite alternate;
+        animation-delay:-${Math.random() * 3}s;
+      `;
+      ecran.appendChild(etoile);
     }
-  };
+
+    if (!document.getElementById('styleEtoilesSalsa')) {
+      const style = document.createElement('style');
+      style.id = 'styleEtoilesSalsa';
+      style.textContent = `
+        @keyframes scintillementSalsa {
+          0% { opacity:0.1; transform:scale(0.5); }
+          100% { opacity:1; transform:scale(1.5); }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  }
+};
 
   musique.onended = terminer;
   musique.onerror = terminer;
