@@ -821,7 +821,68 @@ ajouterDanseur('Yamis.gif', '55%', '35%', '75%', '15%', 3);
   musique.play().catch(terminer);
 }
 
-/* ROUE DU DESTIN */
+
+/* ANIMATION LA SALSA DU DEMON */
+function lancerSalsaDemon() {
+  if (document.getElementById('salsaScreen')) return;
+
+  const ecran = document.createElement('div');
+  ecran.id = 'salsaScreen';
+  ecran.style.cssText = `
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    z-index:99999;
+    background:#100619 url('Salsa_du_Démon.png')
+      center center / contain no-repeat;
+    overflow:hidden;
+  `;
+
+  function ajouterPersonnage(fichier, gauche, bas, largeur, hauteur) {
+    const personnage = document.createElement('img');
+    personnage.src = fichier;
+    personnage.style.cssText = `
+      position:absolute;
+      left:${gauche};
+      bottom:${bas};
+      width:${largeur};
+      height:${hauteur};
+      object-fit:contain;
+      pointer-events:none;
+    `;
+    ecran.appendChild(personnage);
+  }
+
+  // Flo, le diable, à gauche
+  ajouterPersonnage('Flo.gif', '12%', '9%', '34%', '72%');
+
+  // Nono, la sorcière, à droite
+  ajouterPersonnage('Nono.gif', '54%', '9%', '34%', '72%');
+
+  const musique = new Audio('Salsa_du_Demon.mp3');
+  let termine = false;
+  const securite = setTimeout(terminer, 50000);
+
+  function terminer() {
+    if (termine) return;
+    termine = true;
+    clearTimeout(securite);
+    musique.pause();
+    ecran.remove();
+  }
+
+  musique.onplaying = function() {
+    if (!ecran.parentNode) {
+      document.body.appendChild(ecran);
+    }
+  };
+
+  musique.onended = terminer;
+  musique.onerror = terminer;
+  musique.play().catch(terminer);
+}
+
+  
+  /* ROUE DU DESTIN */
 
 async function lancerRoueDestin(cmd) {
 
