@@ -518,7 +518,7 @@ if (cmd.action === 'Salsa du démon') {
     return;
 }
 if (cmd.action === 'Karaoké surprise') {
-    lancerKaraoke('femme');
+  lancerKaraoke(cmd.defi === 'demons' ? 'demons' : 'femme');
     return;
 }
     if (cmd.action === 'Retour accueil') {
