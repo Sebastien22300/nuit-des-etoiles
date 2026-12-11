@@ -189,7 +189,7 @@ footer {
 
   
 
-  <button class="action" onclick="commande('Karaoké surprise')">
+  onclick="ouvrirMenuKaraoke()"
     <span class="emoji">🎤</span>
     KARAOKÉ SURPRISE
   </button>
@@ -441,7 +441,61 @@ document.getElementById('animSalsa').onclick = function() {
     menu.remove();
   };
 }
-function ouvrirRoueDestin() {
+function ouvrirMenuKaraoke() {
+  if (document.getElementById('menuKaraoke')) return;
+
+  const menu = document.createElement('div');
+  menu.id = 'menuKaraoke';
+  menu.style.cssText = `
+    position:fixed;inset:0;z-index:99999;
+    background:rgba(0,0,0,0.94);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Arial,sans-serif;
+  `;
+
+  menu.innerHTML = `
+    <div style="background:#15121f;border:2px solid #D4AF37;
+      border-radius:20px;padding:25px;width:85%;max-width:420px;
+      color:white;text-align:center;">
+
+      <h2 style="color:#FFD700;">🎤 KARAOKÉ SURPRISE</h2>
+      <p>Choisis la chanson :</p>
+
+      <select id="choixKaraoke"
+        style="width:100%;padding:14px;font-size:17px;
+        border-radius:10px;margin-bottom:20px;">
+        <option value="femme">Femme que j'aime — Jean-Luc Lahaye</option>
+        <option value="demons">Les démons de minuit — Images</option>
+      </select>
+
+      <button id="lancerMenuKaraoke"
+        style="padding:15px;background:#D4AF37;color:black;
+        border:0;border-radius:10px;font-weight:bold;">
+        🎤 LANCER
+      </button>
+
+      <button id="fermerMenuKaraoke"
+        style="padding:15px;margin-left:10px;background:#333;
+        color:white;border:0;border-radius:10px;">
+        ANNULER
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(menu);
+
+  document.getElementById('fermerMenuKaraoke').onclick = function() {
+    menu.remove();
+  };
+
+  document.getElementById('lancerMenuKaraoke').onclick = function() {
+    const chanson = document.getElementById('choixKaraoke').value;
+    menu.remove();
+    commande('Karaoké surprise', null, chanson);
+  };
+}
+  
+  function ouvrirRoueDestin() {
 
   if (document.getElementById('menuRoue')) return;
 
