@@ -579,6 +579,37 @@ function ouvrirMenuKaraoke() {
         <option value="09">Yamis</option>
       </select>
 
+      <label>Choisir un défi :</label>
+
+<select id="listeDefisRoue"
+  onchange="document.getElementById('defiRoue').value = this.value"
+  style="width:100%;padding:12px;margin:10px 0;
+  background:#222;color:white;border:1px solid gold;
+  border-radius:10px;font-size:16px;">
+
+  <option value="">-- Défi personnalisé ou sans défi --</option>
+  <option>Faire une imitation d'une célébrité</option>
+  <option>Danser pendant 30 secondes sans musique</option>
+  <option>Chanter une chanson avec de l'eau dans la bouche</option>
+  <option>Raconter une blague</option>
+  <option>Chanter une chanson avec un bouchon de liège dans la bouche</option>
+  <option>Faire rire quelqu'un sans parler</option>
+  <option>Faire une déclaration d'amour humoristique</option>
+  <option>Inventer une chorégraphie</option>
+  <option>Parler avec un accent pendant une minute</option>
+  <option>Faire un discours de remise de prix</option>
+  <option>Imiter un animal</option>
+  <option>Faire deviner une chanson en la mimant</option>
+  <option>Chanter le refrain d'une chanson au choix</option>
+  <option>Faire une publicité pour un objet de la pièce</option>
+  <option>Raconter son souvenir le plus drôle</option>
+  <option>Faire un défilé de mode improvisé</option>
+  <option>Inventer un slogan pour La Nuit des Étoiles</option>
+  <option>Faire un duo de danse avec un invité</option>
+  <option>Faire deviner un film en le mimant</option>
+  <option>Faire une imitation d'un autre invité</option>
+
+</select>
       <label>Défi facultatif</label>
 
       <textarea id="defiRoue"
