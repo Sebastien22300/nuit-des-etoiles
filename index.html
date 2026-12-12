@@ -971,9 +971,12 @@ if (cmd.defi && cmd.defi.trim()) {
   document.body.appendChild(annonce);
 
   ajouterEtoiles(annonce);
-
+const jingleDefi = new Audio('Jingle_Defi.mp3');
+jingleDefi.volume = 0.8;
+jingleDefi.play().catch(e => console.warn('Jingle défi :', e));
   await new Promise(resolve => setTimeout(resolve, 8000));
-
+jingleDefi.pause();
+jingleDefi.currentTime = 0;
   annonce.remove();
 }
 
