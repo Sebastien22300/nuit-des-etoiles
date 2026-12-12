@@ -1544,7 +1544,11 @@ if (!chanson || !Array.isArray(chanson.paroles)) return;
   const musique = new Audio(chanson.fichier);
   musique.preload = 'auto';
 
-  const paroles = chanson.paroles;
+  const paroles = chanson.paroles.map(ligne =>
+  Array.isArray(ligne)
+    ? ligne
+    : [Number(ligne.time), ligne.text]
+);
 
   let animation = 0;
   let termine = false;
