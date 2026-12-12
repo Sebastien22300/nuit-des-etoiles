@@ -1423,8 +1423,28 @@ async function lancerKaraoke(cle = 'femme') {
 
   if (document.getElementById('karaokeScreen')) return;
 
-  const chanson = chansonsKaraoke[cle];
-  if (!chanson) return;
+ let chanson = chansonsKaraoke[cle];
+
+if (cle === 'sunlight') {
+  try {
+    const reponse = await fetch('Sunlight_des_tropiques.json');
+    if (!reponse.ok) throw new Error('JSON introuvable');
+
+    const donnees = await reponse.json();
+
+    chanson = {
+      titre: 'Les Sunlights des tropiques',
+      artiste: 'Gilbert Montagné',
+      fichier: 'Karaoke_Sunlight.mp3',
+      paroles: donnees.paroles
+    };
+  } catch (erreur) {
+    console.error('Erreur karaoké Sunlight :', erreur);
+    return;
+  }
+}
+
+if (!chanson || !Array.isArray(chanson.paroles)) return;
 
   const ecran = document.createElement('div');
   ecran.id = 'karaokeScreen';
