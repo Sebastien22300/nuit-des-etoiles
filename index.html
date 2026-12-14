@@ -993,6 +993,79 @@ const intervalleGyro = setInterval(function() {
 clearInterval(intervalleGyro);
   sirene.pause();
   ecran.remove();
+  
+  // DANSE & STATUE - MUSIQUE ET ARRETS
+  const ecranDanse = document.createElement('div');
+  ecranDanse.id = 'ecranDanseStatue';
+  ecranDanse.style.cssText = `
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    z-index:2147483647;
+    background:#08091c url('Alerte_Piste.png') center center / contain no-repeat;
+  `;
+
+  const messageStatue = document.createElement('div');
+  messageStatue.style.cssText = `
+    position:absolute;top:35%;left:5%;width:90%;
+    padding:25px 0;text-align:center;
+    color:white;background:#B00000;
+    border:5px solid #FFD700;border-radius:20px;
+    font:bold 7vw Arial,sans-serif;
+    text-shadow:3px 3px 8px black;
+    display:none;
+  `;
+  messageStatue.textContent = 'STATUE ! NE BOUGEZ PLUS !';
+  ecranDanse.appendChild(messageStatue);
+  document.body.appendChild(ecranDanse);
+
+  const musiqueDanse = new Audio('Danse_Statue.mp3');
+  const arrets = [14, 32, 51, 70, 88];
+  let prochainArret = 0;
+  let statueEnCours = false;
+  let termineDanse = false;
+  let surveillanceDanse;
+
+  function terminerDanse() {
+    if (termineDanse) return;
+    termineDanse = true;
+    clearInterval(surveillanceDanse);
+    musiqueDanse.pause();
+    ecranDanse.remove();
+  }
+
+  musiqueDanse.onended = terminerDanse;
+  musiqueDanse.onerror = terminerDanse;
+
+  try {
+    await musiqueDanse.play();
+  } catch (erreur) {
+    console.warn('Musique Danse & Statue :', erreur);
+    terminerDanse();
+    return;
+  }
+
+  surveillanceDanse = setInterval(function() {
+    if (termineDanse || statueEnCours) return;
+    if (prochainArret >= arrets.length) return;
+
+    if (musiqueDanse.currentTime >= arrets[prochainArret]) {
+      statueEnCours = true;
+      prochainArret++;
+      musiqueDanse.pause();
+      messageStatue.style.display = 'block';
+
+      setTimeout(async function() {
+        if (termineDanse) return;
+        messageStatue.style.display = 'none';
+        try {
+          await musiqueDanse.play();
+          statueEnCours = false;
+        } catch (erreur) {
+          terminerDanse();
+        }
+      }, 4000);
+    }
+  }, 100);
+
 }
   
   /* ROUE DU DESTIN */
