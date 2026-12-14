@@ -946,9 +946,12 @@ z-index:2147483647;
 
   const flash = document.createElement('div');
   flash.style.cssText = `
-    position:absolute;
-    inset:0;
-    pointer-events:none;
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
     background:radial-gradient(
       ellipse at center,
       transparent 35%,
