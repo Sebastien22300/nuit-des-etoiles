@@ -987,7 +987,7 @@ const intervalleGyro = setInterval(function() {
   } catch (e) {
     console.warn('Sirène :', e);
   }
-
+clearInterval(intervalleGyro);
   sirene.pause();
   ecran.remove();
 }
