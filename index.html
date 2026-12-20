@@ -929,7 +929,22 @@ ajouterPersonnage('Peyot.gif', '40%', '0%', '20%', '55%');
 /* ALERTE TOUS SUR LA PISTE */
 async function lancerDanseStatue() {
   if (document.getElementById('alertePiste')) return;
+  // PRECHARGEMENT DES PERSONNAGES
+  const imagesDanse = [
+    'Pere_Noel_Danse.gif',
+    'Bonhomme_Neige_Danse.gif'
+  ];
 
+  for (let i = 1; i <= 6; i++) {
+    imagesDanse.push('pere_noel_pose' + i + '.png');
+    imagesDanse.push('bonhomme_pose' + i + '.png');
+  }
+
+  const imagesPrechargees = imagesDanse.map(fichier => {
+    const image = new Image();
+    image.src = fichier;
+    return image;
+  });
   const ecran = document.createElement('div');
   ecran.id = 'alertePiste';
   ecran.style.cssText = `
@@ -1070,13 +1085,42 @@ styleStroboscope.textContent = `
 
 ecranDanse.appendChild(styleStroboscope);
 ecranDanse.appendChild(stroboscopeDanse);
+    // PERSONNAGES DANSE & STATUE
+  const pereNoel = document.createElement('img');
+  pereNoel.src = 'Pere_Noel_Danse.gif';
+  pereNoel.style.cssText = `
+    position:absolute;
+    left:5%;
+    bottom:3%;
+    width:38%;
+    height:70%;
+    object-fit:contain;
+    object-position:center bottom;
+    pointer-events:none;
+  `;
+
+  const bonhommeNeige = document.createElement('img');
+  bonhommeNeige.src = 'Bonhomme_Neige_Danse.gif';
+  bonhommeNeige.style.cssText = `
+    position:absolute;
+    right:5%;
+    bottom:3%;
+    width:38%;
+    height:70%;
+    object-fit:contain;
+    object-position:center bottom;
+    pointer-events:none;
+  `;
+
+  ecranDanse.appendChild(pereNoel);
+  ecranDanse.appendChild(bonhommeNeige);
   const messageStatue = document.createElement('div');
   messageStatue.style.cssText = `
-    position:absolute;top:35%;left:5%;width:90%;
+  position:absolute;top:3%;left:5%;width:90%;
     padding:25px 0;text-align:center;
     color:white;background:#B00000;
     border:5px solid #FFD700;border-radius:20px;
-    font:bold 7vw Arial,sans-serif;
+  font:bold 5vw Arial,sans-serif;
     text-shadow:3px 3px 8px black;
     display:none;
   `;
@@ -1117,7 +1161,10 @@ ecranDanse.appendChild(stroboscopeDanse);
     if (musiqueDanse.currentTime >= arrets[prochainArret]) {
       statueEnCours = true;
       prochainArret++;
-      musiqueDanse.pause();
+musiqueDanse.pause();
+
+pereNoel.src = 'pere_noel_pose' + prochainArret + '.png';
+bonhommeNeige.src = 'bonhomme_pose' + prochainArret + '.png';
       lumieresDanse.style.animationPlayState = 'paused';
       messageStatue.style.display = 'block';
 
@@ -1127,6 +1174,8 @@ ecranDanse.appendChild(stroboscopeDanse);
         try {
           await musiqueDanse.play();
           lumieresDanse.style.animationPlayState = 'running';
+          pereNoel.src = 'Pere_Noel_Danse.gif';
+bonhommeNeige.src = 'Bonhomme_Neige_Danse.gif';
           statueEnCours = false;
         } catch (erreur) {
           terminerDanse();
