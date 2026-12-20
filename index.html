@@ -529,6 +529,10 @@ if (cmd.action === 'Karaoké surprise') {
   lancerMusiques();
   return;
 }
+    if (cmd.action === 'Photo collective') {
+  lancerPhotoCollective();
+  return;
+}
     if (cmd.action === 'Retour accueil') {
     window.location.reload();
     return;
@@ -770,7 +774,150 @@ margin-left:-7.5vw;
   ecran.appendChild(reflets);
   document.body.appendChild(ecran);
 }
+function lancerPhotoCollective() {
 
+  if (document.getElementById('ecranPhoto')) return;
+
+  const ecran = document.createElement('div');
+  ecran.id = 'ecranPhoto';
+
+  ecran.style.cssText = `
+    position:fixed;top:0;left:0;
+    width:100%;height:100%;
+    z-index:2147483647;
+    overflow:hidden;
+    background:#080808 url('Photo_officielle.png')
+      center center / cover no-repeat;
+  `;
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    @keyframes flashPaparazzi {
+      0%,100% { opacity:0; }
+      8% { opacity:0.6; }
+      20% { opacity:0; }
+    }
+
+    @keyframes flashPhotoFinal {
+      0% { opacity:0; }
+      20% { opacity:0.65; }
+      100% { opacity:0; }
+    }
+  `;
+
+  ecran.appendChild(style);
+
+  // FLASHES DES PHOTOGRAPHES
+
+  for (let i = 0; i < 8; i++) {
+
+    const flash = document.createElement('div');
+
+    flash.style.cssText = `
+      position:absolute;
+      left:${i<4 ? 3+(i%4)*4 : 81+(i%4)*4}%;
+      top:${48+(i%4)*7}%;
+      width:12vw;height:12vw;
+      border-radius:50%;
+      background:radial-gradient(
+        circle,#fff 5%,#fff5ce 18%,transparent 65%
+      );
+      opacity:0;
+      animation:flashPaparazzi ${4+i*0.4}s
+        ease-out infinite;
+      animation-delay:-${i*0.8}s;
+      pointer-events:none;
+    `;
+
+    ecran.appendChild(flash);
+  }
+
+  // MESSAGE CENTRAL
+
+  const message = document.createElement('div');
+
+  message.style.cssText = `
+    position:absolute;
+    top:32%;left:10%;
+    width:80%;height:48%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#FFE59A;
+    font:bold 5.5vw Arial,sans-serif;
+    text-shadow:0 0 25px #FFD700,3px 3px 8px black;
+  `;
+
+  message.textContent =
+    'LES 9 VIP SONT ATTENDUS !';
+
+  ecran.appendChild(message);
+  document.body.appendChild(ecran);
+
+  // PRECHARGEMENT DU BRUIT PHOTO
+
+  const clic = new Audio('Photo_Clic.mp3');
+  clic.preload = 'auto';
+  clic.load();
+
+  // DECOMPTE APRES 15 SECONDES
+
+  setTimeout(function() {
+
+    let secondes = 10;
+
+    message.style.fontSize = '25vw';
+    message.textContent = secondes;
+
+    const decompte = setInterval(function() {
+
+      secondes--;
+
+      if (secondes > 0) {
+        message.textContent = secondes;
+      } else {
+
+        clearInterval(decompte);
+
+        // DECLENCHEMENT PHOTO
+
+        clic.play().catch(function(e) {
+          console.warn('Son photo :', e);
+        });
+
+        const flashFinal = document.createElement('div');
+
+        flashFinal.style.cssText = `
+          position:absolute;
+          top:0;left:0;width:100%;height:100%;
+          background:white;
+          animation:flashPhotoFinal 0.7s
+            ease-out forwards;
+          pointer-events:none;
+        `;
+
+        ecran.appendChild(flashFinal);
+
+        message.style.fontSize = '10vw';
+        message.textContent = 'SOURIEZ !';
+
+        setTimeout(function() {
+          flashFinal.remove();
+        }, 700);
+
+        // RETOUR ACCUEIL APRES 5 SECONDES
+
+        setTimeout(function() {
+          ecran.remove();
+        }, 5000);
+      }
+
+    }, 1000);
+
+  }, 15000);
+}
 function ajouterEtoiles(ecran) {
   for (let i = 0; i < 100; i++) {
     const etoile = document.createElement('span');
