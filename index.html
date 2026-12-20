@@ -1018,6 +1018,8 @@ clearInterval(intervalleGyro);
   document.body.appendChild(ecranDanse);
 
   const musiqueDanse = new Audio('Danse_Statue.mp3');
+  musique.preload = 'auto';
+musique.load();
   const arrets = [14, 32, 51, 70, 88];
   let prochainArret = 0;
   let statueEnCours = false;
