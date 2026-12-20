@@ -525,6 +525,10 @@ if (cmd.action === 'Karaoké surprise') {
   lancerKaraoke(['femme', 'demons', 'sunlight'].includes(cmd.defi) ? cmd.defi : 'femme');
     return;
 }
+    if (cmd.action === 'Musiques') {
+  lancerMusiques();
+  return;
+}
     if (cmd.action === 'Retour accueil') {
     window.location.reload();
     return;
@@ -553,6 +557,178 @@ function startTV() {
 
   pollCommandes();
   setInterval(pollCommandes, 1500);
+}
+  function lancerMusiques() {
+
+  if (document.getElementById('ecranMusiques')) return;
+
+  const ecran = document.createElement('div');
+  ecran.id = 'ecranMusiques';
+
+  ecran.style.cssText = `
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    z-index:2147483647;
+    overflow:hidden;
+    background:#08091c url('Musiques_Fond.png')
+      center center / cover no-repeat;
+  `;
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    @keyframes musiqueGauche {
+      from { transform:rotate(-25deg); }
+      to { transform:rotate(-65deg); }
+    }
+
+    @keyframes musiqueDroite {
+      from { transform:rotate(25deg); }
+      to { transform:rotate(65deg); }
+    }
+
+    @keyframes musiqueLaser {
+      from { transform:rotate(-60deg); }
+      to { transform:rotate(60deg); }
+    }
+
+    @keyframes musiqueHalo {
+      from { opacity:0.25; transform:scale(0.8); }
+      to { opacity:0.8; transform:scale(1.3); }
+    }
+
+    @keyframes musiqueReflets {
+      from { transform:rotate(0deg); }
+      to { transform:rotate(360deg); }
+    }
+  `;
+
+  ecran.appendChild(style);
+
+  // PROJECTEURS MOTORISES
+
+  const couleurs = [
+    '0,180,255',
+    '255,0,180',
+    '0,255,120',
+    '255,210,0',
+    '120,50,255',
+    '255,40,40'
+  ];
+
+  for (let i = 0; i < 10; i++) {
+
+    const faisceau = document.createElement('div');
+    const gauche = i < 5;
+    const couleur = couleurs[i % couleurs.length];
+
+    faisceau.style.cssText = `
+      position:absolute;
+      top:${i % 2 === 0 ? 26 : 32}%;
+      left:${gauche ? 7 + (i % 2)*9 : 93 - (i % 2)*9}%;
+      margin-left:-13vw;
+      width:26vw;
+      height:120vh;
+      transform-origin:50% 0%;
+      clip-path:polygon(49% 0%,51% 0%,100% 100%,0% 100%);
+      background:linear-gradient(
+        180deg,
+        rgba(${couleur},0.95),
+        rgba(${couleur},0.40) 50%,
+        rgba(${couleur},0.10)
+      );
+      mix-blend-mode:screen;
+      animation:${gauche ? 'musiqueGauche' : 'musiqueDroite'}
+        ${2.5 + i*0.35}s ease-in-out infinite alternate;
+      animation-delay:-${i*0.6}s;
+      pointer-events:none;
+    `;
+
+    ecran.appendChild(faisceau);
+  }
+
+  // LASERS MULTICOLORES
+
+  for (let i = 0; i < 12; i++) {
+
+    const laser = document.createElement('div');
+    const couleur = couleurs[i % couleurs.length];
+
+    laser.style.cssText = `
+      position:absolute;
+      left:50%;
+      top:30%;
+      width:2px;
+      height:110vh;
+      background:rgba(${couleur},0.85);
+      box-shadow:0 0 10px rgba(${couleur},0.8);
+      transform-origin:top center;
+      animation:musiqueLaser ${3+i*0.4}s
+        ease-in-out infinite alternate;
+      animation-delay:-${i*0.5}s;
+      pointer-events:none;
+    `;
+
+    ecran.appendChild(laser);
+  }
+
+  // HALOS DE COULEUR
+
+  for (let i = 0; i < 6; i++) {
+
+    const halo = document.createElement('div');
+    const couleur = couleurs[i];
+
+    halo.style.cssText = `
+      position:absolute;
+      left:${i*17-15}%;
+      bottom:-20%;
+      width:45%;
+      height:65%;
+      background:radial-gradient(
+        ellipse,rgba(${couleur},0.65),transparent 70%
+      );
+      animation:musiqueHalo ${3+i*0.7}s
+        ease-in-out infinite alternate;
+      animation-delay:-${i*0.6}s;
+      pointer-events:none;
+    `;
+
+    ecran.appendChild(halo);
+  }
+
+  // REFLETS DE LA BOULE A FACETTES
+
+  const reflets = document.createElement('div');
+
+  reflets.style.cssText = `
+    position:absolute;
+    inset:0;
+    transform-origin:50% 30%;
+    animation:musiqueReflets 35s linear infinite;
+    pointer-events:none;
+  `;
+
+  for (let i = 0; i < 45; i++) {
+
+    const reflet = document.createElement('div');
+
+    reflet.style.cssText = `
+      position:absolute;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:5px;height:5px;
+      border-radius:50%;
+      background:#fff4bb;
+      box-shadow:0 0 12px #fff4bb;
+      opacity:0.7;
+    `;
+
+    reflets.appendChild(reflet);
+  }
+
+  ecran.appendChild(reflets);
+  document.body.appendChild(ecran);
 }
 function ajouterEtoiles(ecran) {
   for (let i = 0; i < 100; i++) {
