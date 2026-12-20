@@ -907,11 +907,11 @@ function lancerPhotoCollective() {
           flashFinal.remove();
         }, 700);
 
-        // RETOUR ACCUEIL APRES 5 SECONDES
+    // MASQUER LE MESSAGE APRES 5 SECONDES
 
-        setTimeout(function() {
-          ecran.remove();
-        }, 5000);
+setTimeout(function() {
+  message.style.display = 'none';
+}, 5000);
       }
 
     }, 1000);
