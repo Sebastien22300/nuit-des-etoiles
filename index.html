@@ -947,8 +947,14 @@ setTimeout(function() {
 }
   function lancerAwards(cmd) {
 
-  const gagnant = people.find(p => p.id === cmd.vipId);
-  if (!gagnant) return;
+  const gagnant = people.find(
+  p => String(p.id).padStart(2,'0') ===
+       String(cmd.vipId).padStart(2,'0')
+);
+
+if (!gagnant) {
+  throw new Error('VIP introuvable : ' + cmd.vipId);
+}
 
   const ancien = document.getElementById('ecranAwards');
   if (ancien) ancien.remove();
