@@ -857,7 +857,7 @@ function lancerPhotoCollective() {
   document.body.appendChild(ecran);
 // MUSIQUE PHOTO OFFICIELLE
 
-const musiquePhoto = new Audio('Photo_Musique.mp3');
+const musiquePhoto = new Audio('Photo_Musique_Mix.mp3');
 musiquePhoto.volume = 0.8;
 musiquePhoto.play().catch(function(e) {
   console.warn('Musique photo :', e);
@@ -889,10 +889,7 @@ musiquePhoto.play().catch(function(e) {
 
         // DECLENCHEMENT PHOTO
 
-        clic.play().catch(function(e) {
-          console.warn('Son photo :', e);
-        });
-
+      
         const flashFinal = document.createElement('div');
 
         flashFinal.style.cssText = `
