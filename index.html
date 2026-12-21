@@ -948,8 +948,7 @@ setTimeout(function() {
   function lancerAwards(cmd) {
 
   const gagnant = people.find(
-  p => String(p.id).padStart(2,'0') ===
-       String(cmd.vipId).padStart(2,'0')
+  p => Number(p.id) === Number(cmd.vipId)
 );
 
 if (!gagnant) {
@@ -963,7 +962,8 @@ if (!gagnant) {
   ecran.id = 'ecranAwards';
 
   ecran.style.cssText = `
-    position:fixed;inset:0;
+  position:fixed;
+top:0;left:0;width:100%;height:100%;
     z-index:2147483647;
     overflow:hidden;
     background:#090c18 url('Photo_Awards.png')
