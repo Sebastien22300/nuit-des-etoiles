@@ -1103,7 +1103,14 @@ top:0;left:0;width:100%;height:100%;
   contenu.appendChild(titre);
   ecran.appendChild(contenu);
   document.body.appendChild(ecran);
+// MUSIQUE DES AWARDS
 
+const musiqueAwards = new Audio('Awards_Musique.mp3');
+musiqueAwards.volume = 1;
+
+musiqueAwards.play().catch(function(e) {
+  console.warn('Musique Awards :', e);
+});
   // SUSPENSE APRES 5 SECONDES
 
   setTimeout(function() {
@@ -1202,7 +1209,7 @@ top:0;left:0;width:100%;height:100%;
 
     }
 
-  }, 9000);
+  }, 14000);
 
 }
 function ajouterEtoiles(ecran) {
