@@ -533,6 +533,10 @@ if (cmd.action === 'Karaoké surprise') {
   lancerPhotoCollective();
   return;
 }
+    if (cmd.action === 'Awards du festival') {
+  lancerAwards(cmd);
+  return;
+}
     if (cmd.action === 'Retour accueil') {
     window.location.reload();
     return;
@@ -920,6 +924,280 @@ setTimeout(function() {
     }, 1000);
 
   }, 15000);
+}
+  function lancerAwards(cmd) {
+
+  const gagnant = people.find(p => p.id === cmd.vipId);
+  if (!gagnant) return;
+
+  const ancien = document.getElementById('ecranAwards');
+  if (ancien) ancien.remove();
+
+  const ecran = document.createElement('div');
+  ecran.id = 'ecranAwards';
+
+  ecran.style.cssText = `
+    position:fixed;inset:0;
+    z-index:2147483647;
+    overflow:hidden;
+    background:#090c18 url('Photo_Awards.png')
+    center center / 100% 100% no-repeat;
+    color:#FFE8A0;
+    text-align:center;
+    font-family:Arial,sans-serif;
+  `;
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    @keyframes awardsScintille {
+      0%,100% {opacity:0.1;transform:scale(0.5);}
+      50% {opacity:0.95;transform:scale(1.3);}
+    }
+
+    @keyframes awardsFaisceau {
+      0% {transform:rotate(-25deg);opacity:0.15;}
+      100% {transform:rotate(25deg);opacity:0.55;}
+    }
+
+    @keyframes awardsReflet {
+      0% {opacity:0.1;transform:translateX(-20%);}
+      100% {opacity:0.45;transform:translateX(20%);}
+    }
+
+    @keyframes awardsApparition {
+      from {opacity:0;transform:scale(0.85);}
+      to {opacity:1;transform:scale(1);}
+    }
+
+    @keyframes awardsConfettis {
+      from {transform:translateY(-10vh) rotate(0deg);}
+      to {transform:translateY(115vh) rotate(720deg);}
+    }
+
+  `;
+
+  ecran.appendChild(style);
+
+  // FAISCEAUX ROSES ET DORES
+
+  const couleurs = [
+    '255,195,40',
+    '255,70,160',
+    '255,225,120',
+    '255,100,190'
+  ];
+
+  for (let i = 0; i < 4; i++) {
+
+    const faisceau = document.createElement('div');
+
+    faisceau.style.cssText = `
+      position:absolute;
+      top:-5%;
+      left:${[17,29,71,83][i]}%;
+      width:12vw;height:83vh;
+      background:linear-gradient(
+        180deg,
+        rgba(${couleurs[i]},0.65),
+        transparent 85%
+      );
+      clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
+      transform-origin:top center;
+      animation:awardsFaisceau ${5+i}s ease-in-out infinite alternate;
+      animation-delay:-${i*1.3}s;
+      pointer-events:none;
+    `;
+
+    ecran.appendChild(faisceau);
+  }
+
+  // SCINTILLEMENTS DES RIDEAUX ET DES TROPHEES
+
+  for (let i = 0; i < 65; i++) {
+
+    const etoile = document.createElement('span');
+
+    etoile.textContent = ['✦','✧','✷'][i%3];
+
+    const gauche = i%2 === 0;
+    const x = gauche
+      ? 2 + Math.random()*11
+      : 87 + Math.random()*11;
+
+    etoile.style.cssText = `
+      position:absolute;
+      left:${x}%;
+      top:${8+Math.random()*78}%;
+      color:${i%3===0?'#FFFFFF':'#FFD700'};
+      font-size:${0.5+Math.random()*1.7}vw;
+      text-shadow:0 0 12px #FFD700,
+                  0 0 22px #FFFFFF;
+      animation:awardsScintille ${2.8+Math.random()*2}s ease-in-out infinite;
+      animation-delay:-${Math.random()*4}s;
+      pointer-events:none;
+    `;
+
+    ecran.appendChild(etoile);
+  }
+
+  // REFLETS LUMINEUX SUR LE SOL
+
+  for (let i = 0; i < 8; i++) {
+
+    const reflet = document.createElement('div');
+
+    reflet.style.cssText = `
+      position:absolute;
+      left:${8+i*12}%;
+      bottom:2%;
+      width:15%;height:8%;
+      background:radial-gradient(
+        ellipse,
+        rgba(${couleurs[i%4]},0.65),
+        transparent 70%
+      );
+      animation:awardsReflet ${4+i*0.4}s ease-in-out infinite alternate;
+      pointer-events:none;
+    `;
+
+    ecran.appendChild(reflet);
+  }
+
+  // ZONE CENTRALE DE LA CEREMONIE
+
+  const contenu = document.createElement('div');
+
+  contenu.style.cssText = `
+    position:absolute;
+    top:29%;left:17%;width:66%;height:58%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-shadow:0 0 18px #B8860B;
+  `;
+
+  const titre = document.createElement('div');
+
+  titre.textContent = (cmd.defi || 'PRIX DU FESTIVAL').toUpperCase();
+
+  titre.style.cssText = `
+    font-size:4.5vw;
+    font-weight:900;
+    line-height:1.15;
+    padding:15px;
+    color:#FFE9A0;
+    overflow-wrap:break-word;
+    max-width:100%;
+    animation:awardsApparition 1s ease-out;
+  `;
+
+  contenu.appendChild(titre);
+  ecran.appendChild(contenu);
+  document.body.appendChild(ecran);
+
+  // SUSPENSE APRES 5 SECONDES
+
+  setTimeout(function() {
+
+    if (document.getElementById('ecranAwards') !== ecran) return;
+
+    titre.textContent = 'ET LE GAGNANT EST…';
+
+  }, 5000);
+
+  // REVELATION DU GAGNANT A 9 SECONDES
+
+  setTimeout(function() {
+
+    if (document.getElementById('ecranAwards') !== ecran) return;
+
+    contenu.innerHTML = '';
+
+    const categorie = document.createElement('div');
+
+    categorie.textContent = (cmd.defi || 'PRIX DU FESTIVAL').toUpperCase();
+
+    categorie.style.cssText = `
+      font-size:2.4vw;font-weight:900;
+      margin-bottom:12px;
+      color:#FFD700;
+      max-width:100%;
+      overflow-wrap:break-word;
+    `;
+
+    contenu.appendChild(categorie);
+
+    const portrait = document.createElement('img');
+
+    portrait.src = gagnant.photo;
+
+    portrait.style.cssText = `
+      height:32vh;max-width:45%;
+      object-fit:contain;
+      border:4px solid #D4AF37;
+      border-radius:20px;
+      box-shadow:0 0 35px #D4AF37;
+      animation:awardsApparition 1s ease-out;
+    `;
+
+    contenu.appendChild(portrait);
+
+    const nom = document.createElement('div');
+
+    nom.textContent = gagnant.name.toUpperCase();
+
+    nom.style.cssText = `
+      font-size:4.2vw;font-weight:900;
+      color:#FFE9A0;
+      margin-top:10px;
+      text-shadow:0 0 25px #FFD700;
+    `;
+
+    contenu.appendChild(nom);
+
+    const surnom = document.createElement('div');
+
+    surnom.textContent = gagnant.nick;
+
+    surnom.style.cssText = `
+      font-size:2.1vw;
+      font-weight:bold;
+      color:white;
+    `;
+
+    contenu.appendChild(surnom);
+
+    // PLUIE DE CONFETTIS DORES
+
+    for (let i = 0; i < 100; i++) {
+
+      const confetti = document.createElement('div');
+
+      confetti.style.cssText = `
+        position:absolute;
+        top:-5%;
+        left:${Math.random()*100}%;
+        width:${5+Math.random()*8}px;
+        height:${8+Math.random()*12}px;
+        background:${['#FFD700','#FFE9A0','#D4AF37','#FFFFFF'][i%4]};
+        animation:awardsConfettis ${3+Math.random()*4}s linear forwards;
+        animation-delay:${Math.random()*2}s;
+        pointer-events:none;
+      `;
+
+      ecran.appendChild(confetti);
+
+      setTimeout(function() {
+        confetti.remove();
+      }, 10000);
+
+    }
+
+  }, 9000);
+
 }
 function ajouterEtoiles(ecran) {
   for (let i = 0; i < 100; i++) {
