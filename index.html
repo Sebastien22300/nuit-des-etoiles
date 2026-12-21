@@ -533,8 +533,28 @@ if (cmd.action === 'Karaoké surprise') {
   lancerPhotoCollective();
   return;
 }
-    if (cmd.action === 'Awards du festival') {
-  lancerAwards(cmd);
+ if (cmd.action === 'Awards du festival') {
+
+  const test = document.createElement('div');
+
+  test.style.cssText = `
+    position:fixed;top:2%;left:10%;width:80%;
+    padding:20px;background:red;color:white;
+    font-size:30px;text-align:center;
+    z-index:2147483647;
+  `;
+
+  try {
+    lancerAwards(cmd);
+    test.textContent = 'AWARDS REÇUS - VIP : ' + cmd.vipId;
+  } catch(e) {
+    test.textContent = 'ERREUR AWARDS : ' + e.message;
+  }
+
+  document.body.appendChild(test);
+
+  setTimeout(() => test.remove(), 10000);
+
   return;
 }
     if (cmd.action === 'Retour accueil') {
