@@ -346,7 +346,9 @@ defi: defi,
         })
       }
     );
-
+if (nom === 'Awards du festival') {
+  alert('Firebase : ' + response.status);
+}
     if (!response.ok) {
       throw new Error('Commande refusée');
     }
