@@ -629,6 +629,17 @@ function ouvrirMenuKaraoke() {
 }
   function ouvrirBlindTest() {
 
+  let blindNombreEquipes = 3;
+
+const blindEquipes = [
+  {nom:'Équipe 1', joueurs:'', score:0},
+  {nom:'Équipe 2', joueurs:'', score:0},
+  {nom:'Équipe 3', joueurs:'', score:0},
+  {nom:'Équipe 4', joueurs:'', score:0}
+];
+
+function ouvrirBlindTest() {
+
   if (document.getElementById('menuBlindTest')) return;
 
   const menu = document.createElement('div');
@@ -638,7 +649,7 @@ function ouvrirMenuKaraoke() {
     position:fixed;
     top:0;left:0;width:100%;height:100%;
     z-index:99999;
-    background:rgba(0,0,0,0.92);
+    background:rgba(0,0,0,0.94);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -649,59 +660,196 @@ function ouvrirMenuKaraoke() {
   menu.innerHTML = `
     <div style="
       width:100%;
-      max-width:400px;
+      max-width:450px;
       max-height:90vh;
       overflow:auto;
       box-sizing:border-box;
       background:#15101d;
       border:2px solid #D4AF37;
       border-radius:20px;
-      padding:20px;
+      padding:18px;
       color:#FFD700;
       font-family:Arial,sans-serif;
-      box-shadow:0 0 25px #806020;
-      display:grid;
-      gap:12px;
     ">
 
       <h2 style="text-align:center;">
         ★ BLIND TEST ★
       </h2>
 
-      <button class="action"
-        onclick="commande('Blind Test Demarrer')">
-        ▶ DÉMARRER
-      </button>
+      <label>NOMBRE D'ÉQUIPES</label>
 
-      <button class="action"
-        onclick="commande('Blind Test Reecouter')">
-        🔁 RÉÉCOUTER
-      </button>
+      <select id="blindNombre" style="
+        width:100%;padding:12px;
+        margin:10px 0;font-size:18px;
+      ">
+        <option value="2">2 équipes</option>
+        <option value="3">3 équipes</option>
+        <option value="4">4 équipes</option>
+      </select>
 
-      <button class="action"
-        onclick="commande('Blind Test Reponse')">
-        💡 RÉVÉLER LA RÉPONSE
-      </button>
+      <div id="blindListeEquipes"></div>
 
-      <button class="action"
-        onclick="commande('Blind Test Suivant')">
-        ⏭ CHANSON SUIVANTE
-      </button>
+      <div id="blindCommandes" style="
+        display:grid;gap:10px;margin-top:15px;
+      "></div>
 
-      <button class="action"
-        onclick="commande('Blind Test Terminer')">
-        🛑 TERMINER LE JEU
-      </button>
-
-      <button class="action"
-        onclick="document.getElementById('menuBlindTest').remove()">
-        FERMER LE MENU
-      </button>
+      <div id="blindMessage"
+        style="text-align:center;padding:10px;">
+      </div>
 
     </div>
   `;
 
   document.body.appendChild(menu);
+
+  const nombre = document.getElementById('blindNombre');
+  nombre.value = blindNombreEquipes;
+
+  function afficherEquipes() {
+
+    const liste = document.getElementById('blindListeEquipes');
+    liste.innerHTML = '';
+
+    blindEquipes.slice(0,blindNombreEquipes).forEach(function(equipe) {
+
+      const bloc = document.createElement('div');
+
+      bloc.style.cssText = `
+        border:1px solid #D4AF37;
+        border-radius:12px;
+        padding:10px;margin-bottom:10px;
+        background:#222;
+      `;
+
+      const nom = document.createElement('input');
+      nom.value = equipe.nom;
+      nom.placeholder = 'Nom de l’équipe';
+      nom.style.cssText = `
+        width:100%;padding:8px;
+        box-sizing:border-box;margin-bottom:6px;
+        font-size:16px;
+      `;
+
+      nom.oninput = function() {
+        equipe.nom = nom.value;
+      };
+
+      const joueurs = document.createElement('input');
+      joueurs.value = equipe.joueurs;
+      joueurs.placeholder = 'Prénoms des participants';
+      joueurs.style.cssText = nom.style.cssText;
+
+      joueurs.oninput = function() {
+        equipe.joueurs = joueurs.value;
+      };
+
+      const ligneScore = document.createElement('div');
+      ligneScore.style.cssText = `
+        display:flex;align-items:center;
+        justify-content:space-between;
+        gap:10px;margin-top:8px;
+      `;
+
+      const moins = document.createElement('button');
+      moins.textContent = '-1';
+      moins.style.cssText = `
+        background:#9e2525;color:white;
+        padding:10px 18px;font-size:18px;
+        border:0;border-radius:8px;
+      `;
+
+      const score = document.createElement('span');
+      score.textContent = equipe.score + ' pts';
+      score.style.cssText = `
+        font-size:24px;
+        font-weight:bold;color:#FFD700;
+      `;
+
+      const plus = document.createElement('button');
+      plus.textContent = '+1';
+      plus.style.cssText = `
+        background:#16803c;color:white;
+        padding:10px 18px;font-size:18px;
+        border:0;border-radius:8px;
+      `;
+
+      moins.onclick = function() {
+        equipe.score = Math.max(0,equipe.score-1);
+        score.textContent = equipe.score + ' pts';
+      };
+
+      plus.onclick = function() {
+        equipe.score++;
+        score.textContent = equipe.score + ' pts';
+      };
+
+      ligneScore.appendChild(moins);
+      ligneScore.appendChild(score);
+      ligneScore.appendChild(plus);
+
+      bloc.appendChild(nom);
+      bloc.appendChild(joueurs);
+      bloc.appendChild(ligneScore);
+
+      liste.appendChild(bloc);
+    });
+  }
+
+  nombre.onchange = function() {
+    blindNombreEquipes = Number(nombre.value);
+    afficherEquipes();
+  };
+
+  afficherEquipes();
+
+  const commandes = document.getElementById('blindCommandes');
+
+  function ajouterBouton(texte,action) {
+    const bouton = document.createElement('button');
+    bouton.className = 'action';
+    bouton.textContent = texte;
+
+    bouton.onclick = async function() {
+
+      const equipes = blindEquipes.slice(0,blindNombreEquipes);
+
+      await commande(action,null,JSON.stringify(equipes));
+
+      document.getElementById('blindMessage').textContent =
+        message.textContent;
+    };
+
+    commandes.appendChild(bouton);
+  }
+
+  ajouterBouton('▶ DÉMARRER','Blind Test Demarrer');
+  ajouterBouton('🔁 RÉÉCOUTER','Blind Test Reecouter');
+  ajouterBouton('💡 RÉVÉLER LA RÉPONSE','Blind Test Reponse');
+  ajouterBouton('⏭ CHANSON SUIVANTE','Blind Test Suivant');
+  ajouterBouton('🏆 CLASSEMENT','Blind Test Classement');
+  ajouterBouton('🛑 TERMINER LE JEU','Blind Test Terminer');
+
+  const reset = document.createElement('button');
+  reset.className = 'action';
+  reset.textContent = 'REMETTRE LES SCORES À ZÉRO';
+
+  reset.onclick = function() {
+    if (!confirm('Remettre tous les scores à zéro ?')) return;
+    blindEquipes.forEach(e => e.score = 0);
+    afficherEquipes();
+  };
+
+  commandes.appendChild(reset);
+
+  const fermer = document.createElement('button');
+  fermer.className = 'action';
+  fermer.textContent = 'FERMER LE MENU';
+
+  fermer.onclick = function() {
+    menu.remove();
+  };
+
+  commandes.appendChild(fermer);
 }
   function ouvrirRoueDestin() {
 
