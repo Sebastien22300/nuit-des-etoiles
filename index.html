@@ -748,10 +748,20 @@ function ouvrirCercleBlind(chanson) {
     width:60%;
     padding:25px;
     box-sizing:border-box;
-    background:rgba(3,9,30,0.94);
-    border:3px solid #00DFFF;
-    border-radius:25px;
-    box-shadow:0 0 35px #00DFFF;
+   background:linear-gradient(115deg,
+  #db008d 0%,
+  #6b13bd 22%,
+  #08276e 45%,
+  #08276e 55%,
+  #005dd8 78%,
+  #00cfe9 100%
+);
+
+border:3px solid #FFD76C;
+border-radius:25px;
+
+box-shadow:0 0 15px #FFD700,
+           0 0 35px #00DFFF;
     color:#FFD700;
     font:bold 3.8vw Arial,sans-serif;
     text-align:center;
@@ -762,8 +772,19 @@ function ouvrirCercleBlind(chanson) {
     z-index:2;
   `;
 
-  reponse.textContent =
-    chanson.artiste + '\n' + chanson.titre;
+ const artiste = document.createElement('div');
+artiste.textContent = chanson.artiste;
+artiste.style.color = '#FFDF75';
+artiste.style.fontSize = '4.2vw';
+
+const titre = document.createElement('div');
+titre.textContent = chanson.titre;
+titre.style.color = '#FFFFFF';
+titre.style.fontSize = '3.2vw';
+titre.style.marginTop = '12px';
+
+reponse.appendChild(artiste);
+reponse.appendChild(titre);
 
   scene.appendChild(reponse);
 
