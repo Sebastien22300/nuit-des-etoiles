@@ -821,6 +821,231 @@ function chansonSuivanteBlind() {
     afficherTexteBlind('FIN DES EXTRAITS');
   }
 }
+  /* BLIND TEST - CLASSEMENT ET PODIUM */
+
+function afficherClassementBlind(donnees, finale) {
+
+  const ecran = document.getElementById('ecranBlindTest');
+  if (!ecran) return;
+
+  let equipes;
+
+  try {
+    equipes = JSON.parse(donnees);
+  } catch (e) {
+    return;
+  }
+
+  if (!Array.isArray(equipes) || !equipes.length) return;
+
+  equipes.sort(function(a, b) {
+    return Number(b.score) - Number(a.score);
+  });
+
+  arreterAudioBlind();
+  fermerCercleBlind();
+
+  const ancien = document.getElementById('texteBlindTest');
+  if (ancien) ancien.remove();
+
+  const gifs = {
+    'Sébastien': 'Seb.gif',
+    'Venaig': 'Ve.gif',
+    'Frédéric': 'Fred.gif',
+    'Yamis': 'Yamis.gif',
+    'Flo': 'Flo.gif',
+    'Nolwen': 'Nono.gif',
+    'Yohan': 'yoyo2.gif',
+    'Vanessa': 'Vaness.gif',
+    'Christelle': 'Christelle.gif'
+  };
+
+  function ajouter(parent, tag, css, texte) {
+    const element = document.createElement(tag);
+    element.style.cssText = css;
+    if (texte !== undefined) element.textContent = texte;
+    parent.appendChild(element);
+    return element;
+  }
+
+  const panneau = ajouter(ecran, 'div', `
+    position:absolute;
+    top:33%;
+    left:6%;
+    width:88%;
+    height:60%;
+    background:linear-gradient(135deg,#290050,#071632,#004b92);
+    border:3px solid #FFD700;
+    border-radius:25px;
+    box-shadow:0 0 30px #00DFFF;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:15px;
+    box-sizing:border-box;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  `);
+
+  panneau.id = 'ouvertureBlind';
+
+  panneau.setAttribute(
+    'data-finale', finale ? 'oui' : 'non'
+  );
+
+  ajouter(panneau, 'div', `
+    color:#FFD700;
+    font:bold 3.2vw Arial;
+    margin-bottom:10px;
+  `, finale
+    ? '🏆 LES GRANDS GAGNANTS 🏆'
+    : 'CLASSEMENT DU BLIND TEST'
+  );
+
+  if (!finale) {
+
+    equipes.forEach(function(equipe, i) {
+
+      const rang = equipes.findIndex(function(e) {
+        return Number(e.score) === Number(equipe.score);
+      }) + 1;
+
+      const ligne = ajouter(panneau, 'div', `
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        background:rgba(0,0,20,0.65);
+        border:2px solid ${i === 0 ? '#FFD700' : '#00DFFF'};
+        border-radius:12px;
+        padding:8px 20px;
+        margin:5px 0;
+        flex:1;
+      `);
+
+      ajouter(ligne, 'div', `
+        color:#FFD700;
+        font:bold 3vw Arial;
+      `, rang + '.');
+
+      const centre = ajouter(ligne, 'div', `
+        flex:1;
+        font:bold 2.5vw Arial;
+      `, equipe.nom);
+
+      ajouter(centre, 'div', `
+        font:normal 1.5vw Arial;
+        color:#FFFFFF;
+      `, equipe.joueurs);
+
+      ajouter(ligne, 'div', `
+        color:#FFD700;
+        font:bold 3vw Arial;
+      `, equipe.score + ' pts');
+    });
+
+    return;
+  }
+
+  /* PODIUM FINAL */
+
+  const gagnants = equipes.filter(function(equipe) {
+    return Number(equipe.score) === Number(equipes[0].score);
+  });
+
+  ajouter(panneau, 'div', `
+    color:#FFD700;
+    font:bold 2.8vw Arial;
+  `, gagnants.map(e => e.nom).join(' & '));
+
+  const membres = [];
+
+  gagnants.forEach(function(equipe) {
+    String(equipe.joueurs || '').split(',').forEach(function(nom) {
+      nom = nom.trim();
+
+      if (nom && !membres.includes(nom)) {
+        membres.push(nom);
+      }
+    });
+  });
+
+  const piste = ajouter(panneau, 'div', `
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    flex:1;
+    min-height:0;
+  `);
+
+  membres.forEach(function(nom) {
+
+    if (!gifs[nom]) return;
+
+    const danseur = ajouter(piste, 'img', `
+      flex:1;
+      min-width:0;
+      max-width:32%;
+      height:100%;
+      object-fit:contain;
+      object-position:center bottom;
+    `);
+
+    danseur.src = gifs[nom];
+  });
+
+  const podium = ajouter(panneau, 'div', `
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  `);
+
+  const autres = equipes.filter(function(equipe) {
+    return Number(equipe.score) !== Number(equipes[0].score);
+  });
+
+  if (autres[0]) {
+    ajouter(podium, 'div', `
+      width:22%;
+      padding:15px 3px;
+      background:linear-gradient(#eeeeee,#708095);
+      color:#111;
+      font:bold 1.8vw Arial;
+    `, autres[0].nom + ' - ' + autres[0].score + ' pts');
+  }
+
+  ajouter(podium, 'div', `
+    width:56%;
+    padding:22px 5px;
+    background:linear-gradient(#fff0a3,#FFD700,#b8860b);
+    color:#211400;
+    border:3px solid #FFF2A0;
+    font:bold 2.5vw Arial;
+  `, '🥇 1ʳᵉ PLACE - ' + equipes[0].score + ' POINTS');
+
+  if (autres[1]) {
+    ajouter(podium, 'div', `
+      width:22%;
+      padding:8px 3px;
+      background:linear-gradient(#e9aa69,#94501f);
+      color:#111;
+      font:bold 1.8vw Arial;
+    `, autres[1].nom + ' - ' + autres[1].score + ' pts');
+  }
+
+  ajouter(panneau, 'div', `
+    color:#FFFFFF;
+    font:normal 1.5vw Arial;
+    padding-top:5px;
+  `, membres.join(' • '));
+
+  if (autres[2]) {
+    ajouter(panneau, 'div', `
+      color:#FFFFFF;
+      font:normal 1.2vw Arial;
+    `, autres[2].nom + ' - ' + autres[2].score + ' pts');
+  }
+}
   async function pollCommandes() {
   if (lectureCommandeEnCours) return;
   lectureCommandeEnCours = true;
@@ -874,10 +1099,29 @@ if (cmd.action === 'Blind Test Suivant') {
   return;
 }
 
+if (cmd.action === 'Blind Test Classement') {
+  afficherClassementBlind(cmd.defi, false);
+  return;
+}
+
 if (cmd.action === 'Blind Test Terminer') {
-  arreterAudioBlind();
+
   const ecran = document.getElementById('ecranBlindTest');
-  if (ecran) ecran.remove();
+  if (!ecran) return;
+
+  const podium = document.getElementById('ouvertureBlind');
+
+  if (podium && podium.getAttribute('data-finale') === 'oui') {
+
+    arreterAudioBlind();
+    ecran.remove();
+
+  } else {
+
+    afficherClassementBlind(cmd.defi, true);
+
+  }
+
   return;
 }
 if (cmd.action === 'Défilé des VIP') {
