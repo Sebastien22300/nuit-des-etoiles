@@ -1012,6 +1012,10 @@ membres.forEach(function(nom) {
   `);
 
   danseur.src = gifs[nom];
+  if (nom === 'Yohan') {
+  danseur.style.transform = 'scale(1.6)';
+  danseur.style.transformOrigin = 'center bottom';
+}
 });
 
 /* LES TROIS MARCHES */
