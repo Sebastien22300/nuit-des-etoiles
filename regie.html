@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head> 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Régie secrète - La Nuit des Étoiles</title>
@@ -733,13 +733,92 @@ function ouvrirBlindTest() {
         equipe.nom = nom.value;
       };
 
-      const joueurs = document.createElement('input');
-      joueurs.value = equipe.joueurs;
-      joueurs.placeholder = 'Prénoms des participants';
-      joueurs.style.cssText = nom.style.cssText;
+      const joueurs = document.createElement('div');
 
-      joueurs.oninput = function() {
-        equipe.joueurs = joueurs.value;
+const invitesBlind = [
+  'Christelle',
+  'Venaig',
+  'Yohan',
+  'Frédéric',
+  'Yamis',
+  'Flo',
+  'Nolwen',
+  'Vanessa',
+  'Sébastien'
+];
+
+const selection = document.createElement('select');
+
+selection.style.cssText = nom.style.cssText;
+
+selection.add(new Option('Ajouter un invité...', ''));
+
+const dejaChoisis = blindEquipes
+  .slice(0, blindNombreEquipes)
+  .map(e => e.joueurs)
+  .join(',')
+  .split(',')
+  .map(n => n.trim());
+
+invitesBlind.forEach(function(invite) {
+  if (!dejaChoisis.includes(invite)) {
+    selection.add(new Option(invite, invite));
+  }
+});
+
+selection.onchange = function() {
+  if (!selection.value) return;
+
+  const invite = selection.value;
+
+  blindEquipes.forEach(function(e) {
+    e.joueurs = e.joueurs.split(',')
+      .map(n => n.trim())
+      .filter(n => n && n !== invite)
+      .join(', ');
+  });
+
+  equipe.joueurs = equipe.joueurs
+    ? equipe.joueurs + ', ' + invite
+    : invite;
+
+  afficherEquipes();
+};
+
+joueurs.appendChild(selection);
+
+equipe.joueurs.split(',')
+  .map(n => n.trim())
+  .filter(Boolean)
+  .forEach(function(invite) {
+
+    const badge = document.createElement('button');
+
+    badge.type = 'button';
+    badge.textContent = invite + ' ×';
+
+    badge.style.cssText = `
+      background:#D4AF37;
+      color:black;
+      border:0;
+      border-radius:8px;
+      padding:8px 12px;
+      margin:4px;
+      font-size:15px;
+      font-weight:bold;
+    `;
+
+    badge.onclick = function() {
+      equipe.joueurs = equipe.joueurs.split(',')
+        .map(n => n.trim())
+        .filter(n => n && n !== invite)
+        .join(', ');
+
+      afficherEquipes();
+    };
+
+    joueurs.appendChild(badge);
+});
       };
 
       const ligneScore = document.createElement('div');
