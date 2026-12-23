@@ -578,7 +578,7 @@ function arreterAudioBlind() {
 }
 
 function afficherTexteBlind(texte) {
-
+fermerCercleBlind();
   const ecran = document.getElementById('ecranBlindTest');
   if (!ecran) return;
 
@@ -652,7 +652,133 @@ audio.onended = function() {
     if (blindAudio === audio) audio.pause();
   }, 20000);
 }
+/* OUVERTURE DU CERCLE BLIND TEST */
 
+function fermerCercleBlind() {
+  const ancien = document.getElementById('ouvertureBlind');
+  if (ancien) ancien.remove();
+}
+
+function ouvrirCercleBlind(chanson) {
+
+  fermerCercleBlind();
+
+  const ecran = document.getElementById('ecranBlindTest');
+  if (!ecran) return;
+
+  const panneau = document.getElementById('texteBlindTest');
+  if (panneau) panneau.remove();
+
+  const ratio = Math.min(
+    ecran.clientWidth / 1671,
+    ecran.clientHeight / 941
+  );
+
+  const largeur = 1671 * ratio;
+  const hauteur = 941 * ratio;
+
+  const x = 610 * ratio;
+  const y = 316 * ratio;
+  const w = 448 * ratio;
+  const h = 432 * ratio;
+
+  const scene = document.createElement('div');
+  scene.id = 'ouvertureBlind';
+
+  scene.style.cssText = `
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:${largeur}px;
+    height:${hauteur}px;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+  `;
+
+  ecran.appendChild(scene);
+
+  const fond = document.createElement('div');
+
+  fond.style.cssText = `
+    position:absolute;
+    left:${x}px;
+    top:${y}px;
+    width:${w}px;
+    height:${h}px;
+    border-radius:50%;
+    background:radial-gradient(#071c46,#03091e);
+    box-shadow:0 0 30px #00DFFF;
+  `;
+
+  scene.appendChild(fond);
+
+  const moities = [];
+
+  for (let i = 0; i < 2; i++) {
+
+    const partie = document.createElement('div');
+
+    partie.style.cssText = `
+      position:absolute;
+      left:${x + i*w/2}px;
+      top:${y}px;
+      width:${w/2}px;
+      height:${h}px;
+      background-image:url('Blind_Test_Fond.png');
+      background-size:${largeur}px ${hauteur}px;
+      background-position:${-x-i*w/2}px ${-y}px;
+      background-repeat:no-repeat;
+      border-radius:${i === 0
+        ? '100% 0 0 100% / 50% 0 0 50%'
+        : '0 100% 100% 0 / 0 50% 50% 0'};
+      transition:transform 1s ease-in-out, opacity 1s;
+      z-index:3;
+    `;
+
+    scene.appendChild(partie);
+    moities.push(partie);
+  }
+
+  const reponse = document.createElement('div');
+
+  reponse.style.cssText = `
+    position:absolute;
+    left:20%;
+    top:44%;
+    width:60%;
+    padding:25px;
+    box-sizing:border-box;
+    background:rgba(3,9,30,0.94);
+    border:3px solid #00DFFF;
+    border-radius:25px;
+    box-shadow:0 0 35px #00DFFF;
+    color:#FFD700;
+    font:bold 3.8vw Arial,sans-serif;
+    text-align:center;
+    white-space:pre-line;
+    opacity:0;
+    transform:scale(0.7);
+    transition:opacity 0.6s, transform 0.6s;
+    z-index:2;
+  `;
+
+  reponse.textContent =
+    chanson.artiste + '\n' + chanson.titre;
+
+  scene.appendChild(reponse);
+
+  setTimeout(function() {
+    moities[0].style.transform = 'translateX(-110%)';
+    moities[1].style.transform = 'translateX(110%)';
+    moities[0].style.opacity = '0';
+    moities[1].style.opacity = '0';
+  }, 50);
+
+  setTimeout(function() {
+    reponse.style.opacity = '1';
+    reponse.style.transform = 'scale(1)';
+  }, 700);
+}
 function revelerReponseBlind() {
 
   arreterAudioBlind();
@@ -660,9 +786,7 @@ function revelerReponseBlind() {
   const chanson = chansonsBlindTest[blindIndex];
   if (!chanson) return;
 
-  afficherTexteBlind(
-    chanson.artiste + '\n' + chanson.titre
-  );
+  ouvrirCercleBlind(chanson);
 }
 
 function chansonSuivanteBlind() {
