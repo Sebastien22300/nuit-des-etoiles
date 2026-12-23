@@ -949,102 +949,235 @@ function afficherClassementBlind(donnees, finale) {
 
   /* PODIUM FINAL */
 
-  const gagnants = equipes.filter(function(equipe) {
-    return Number(equipe.score) === Number(equipes[0].score);
+panneau.style.top = '18%';
+panneau.style.left = '3%';
+panneau.style.width = '94%';
+panneau.style.height = '77%';
+
+panneau.style.background = `
+  radial-gradient(ellipse at 0% 50%,
+    rgba(255,0,157,0.65), transparent 50%),
+  radial-gradient(ellipse at 100% 50%,
+    rgba(0,200,255,0.7), transparent 50%),
+  linear-gradient(135deg,#290050,#071632,#004b92)
+`;
+
+panneau.firstElementChild.style.fontSize = '3.8vw';
+
+const gagnants = equipes.filter(function(equipe) {
+  return Number(equipe.score) === Number(equipes[0].score);
+});
+
+ajouter(panneau, 'div', `
+  color:#FFD700;
+  font:bold 3vw Arial;
+`, gagnants.map(e => e.nom).join(' & '));
+
+const membres = [];
+
+gagnants.forEach(function(equipe) {
+  String(equipe.joueurs || '').split(',').forEach(function(nom) {
+    nom = nom.trim();
+
+    if (nom && !membres.includes(nom)) {
+      membres.push(nom);
+    }
   });
+});
 
-  ajouter(panneau, 'div', `
-    color:#FFD700;
-    font:bold 2.8vw Arial;
-  `, gagnants.map(e => e.nom).join(' & '));
+/* DANSEURS GAGNANTS */
 
-  const membres = [];
+const piste = ajouter(panneau, 'div', `
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  width:60%;
+  margin:0 auto;
+  flex:1;
+  min-height:0;
+`);
 
-  gagnants.forEach(function(equipe) {
-    String(equipe.joueurs || '').split(',').forEach(function(nom) {
-      nom = nom.trim();
+membres.forEach(function(nom) {
 
-      if (nom && !membres.includes(nom)) {
-        membres.push(nom);
-      }
-    });
-  });
+  if (!gifs[nom]) return;
 
-  const piste = ajouter(panneau, 'div', `
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
+  const danseur = ajouter(piste, 'img', `
     flex:1;
-    min-height:0;
+    width:0;
+    min-width:0;
+    max-width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center bottom;
   `);
 
-  membres.forEach(function(nom) {
+  danseur.src = gifs[nom];
+});
 
-    if (!gifs[nom]) return;
+/* LES TROIS MARCHES */
 
-    const danseur = ajouter(piste, 'img', `
-      flex:1;
-      min-width:0;
-      max-width:32%;
-      height:100%;
-      object-fit:contain;
-      object-position:center bottom;
-    `);
+const podium = ajouter(panneau, 'div', `
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  flex-shrink:0;
+`);
 
-    danseur.src = gifs[nom];
-  });
+const autres = equipes.filter(function(equipe) {
+  return Number(equipe.score) !== Number(equipes[0].score);
+});
 
-  const podium = ajouter(panneau, 'div', `
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
+function marcheLaterale(equipe, couleur) {
+
+  const colonne = ajouter(podium, 'div', `
+    width:20%;
+    box-sizing:border-box;
   `);
 
-  const autres = equipes.filter(function(equipe) {
-    return Number(equipe.score) !== Number(equipes[0].score);
-  });
+  if (!equipe) return;
 
-  if (autres[0]) {
-    ajouter(podium, 'div', `
-      width:22%;
-      padding:15px 3px;
-      background:linear-gradient(#eeeeee,#708095);
-      color:#111;
-      font:bold 1.8vw Arial;
-    `, autres[0].nom + ' - ' + autres[0].score + ' pts');
-  }
+  const rang = equipes.findIndex(function(e) {
+    return Number(e.score) === Number(equipe.score);
+  }) + 1;
 
-  ajouter(podium, 'div', `
-    width:56%;
-    padding:22px 5px;
-    background:linear-gradient(#fff0a3,#FFD700,#b8860b);
-    color:#211400;
-    border:3px solid #FFF2A0;
-    font:bold 2.5vw Arial;
-  `, '🥇 1ʳᵉ PLACE - ' + equipes[0].score + ' POINTS');
+  const marche = ajouter(colonne, 'div', `
+    background:${couleur};
+    color:#111;
+    padding:${rang === 2 ? '15px' : '8px'} 3px;
+    font:bold 1.8vw Arial;
+    border-radius:8px 8px 0 0;
+  `, rang + 'e PLACE');
 
-  if (autres[1]) {
-    ajouter(podium, 'div', `
-      width:22%;
-      padding:8px 3px;
-      background:linear-gradient(#e9aa69,#94501f);
-      color:#111;
-      font:bold 1.8vw Arial;
-    `, autres[1].nom + ' - ' + autres[1].score + ' pts');
-  }
+  ajouter(marche, 'div', `
+    font:bold 1.4vw Arial;
+    margin-top:5px;
+  `, equipe.nom + ' - ' + equipe.score + ' pts');
+
+  ajouter(colonne, 'div', `
+    color:white;
+    background:#101a38;
+    font:bold 1.3vw Arial;
+    padding:8px 3px;
+    min-height:40px;
+  `, String(equipe.joueurs || '').replace(/,\s*/g,' • '));
+}
+
+marcheLaterale(
+  autres[0],
+  'linear-gradient(#ffffff,#91a3bd)'
+);
+
+/* GRANDE MARCHE DOREE */
+
+const centre = ajouter(podium, 'div', `
+  width:60%;
+  box-sizing:border-box;
+`);
+
+const premiere = ajouter(centre, 'div', `
+  background:linear-gradient(#fff5b0,#FFD700,#b8860b);
+  color:#211400;
+  border:3px solid #FFF2A0;
+  border-radius:12px 12px 0 0;
+  box-shadow:0 0 25px #FFD700;
+  padding:18px 5px;
+  font:bold 3vw Arial;
+`, '🥇 1ʳᵉ PLACE');
+
+ajouter(premiere, 'div', `
+  font:bold 2.5vw Arial;
+  margin-top:5px;
+`, equipes[0].score + ' POINTS');
+
+ajouter(centre, 'div', `
+  background:#101a38;
+  color:#FFDF75;
+  font:bold 1.8vw Arial;
+  padding:8px 5px;
+  min-height:40px;
+`, membres.join(' • '));
+
+marcheLaterale(
+  autres[1],
+  autres[0] && autres[1] &&
+  Number(autres[0].score) === Number(autres[1].score)
+    ? 'linear-gradient(#ffffff,#91a3bd)'
+    : 'linear-gradient(#ffd092,#a65b27)'
+);
+
+if (autres[2]) {
+  const rang = equipes.findIndex(function(e) {
+    return Number(e.score) === Number(autres[2].score);
+  }) + 1;
 
   ajouter(panneau, 'div', `
-    color:#FFFFFF;
-    font:normal 1.5vw Arial;
-    padding-top:5px;
-  `, membres.join(' • '));
+    color:white;
+    font:bold 1.3vw Arial;
+    margin-top:5px;
+  `, rang + 'e - ' + autres[2].nom +
+    ' - ' + autres[2].score + ' pts - ' +
+    (autres[2].joueurs || ''));
+}
 
-  if (autres[2]) {
-    ajouter(panneau, 'div', `
-      color:#FFFFFF;
-      font:normal 1.2vw Arial;
-    `, autres[2].nom + ' - ' + autres[2].score + ' pts');
+/* CONFETTIS MULTICOLORES */
+
+Array.prototype.forEach.call(
+  panneau.children,
+  function(element) {
+    element.style.position = 'relative';
+    element.style.zIndex = '1';
   }
+);
+
+const confettis = ajouter(panneau, 'div', `
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+`);
+
+const styleConfettis = document.createElement('style');
+
+styleConfettis.textContent = `
+  @keyframes chuteConfettisBlind {
+    from {
+      transform:translateY(-40px) rotate(0deg);
+    }
+    to {
+      transform:translateY(100vh) rotate(360deg);
+    }
+  }
+`;
+
+confettis.appendChild(styleConfettis);
+
+const couleursConfettis = [
+  '#FFD700',
+  '#FF009D',
+  '#00DFFF',
+  '#FFFFFF',
+  '#A020F0'
+];
+
+for (let i = 0; i < 30; i++) {
+
+  ajouter(confettis, 'div', `
+    position:absolute;
+    top:-25px;
+    left:${Math.random()*100}%;
+    width:10px;
+    height:16px;
+    background:${couleursConfettis[i%5]};
+    opacity:0.8;
+    animation:chuteConfettisBlind
+      ${5+Math.random()*4}s linear
+      ${-Math.random()*8}s infinite;
+  `);
+}
 }
   async function pollCommandes() {
   if (lectureCommandeEnCours) return;
