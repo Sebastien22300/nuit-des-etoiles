@@ -508,8 +508,67 @@ const chansonsBlindTest = [
 let blindIndex = 0;
 let blindAudio = null;
 let blindTimer = null;
+const danseursBlind = [
+  'Seb.gif',
+  'Ve.gif',
+  'Fred.gif',
+  'Yamis.gif',
+  'Flo.gif',
+  'Nono.gif',
+  'yoyo2.gif',
+  'Vaness.gif',
+  'Christelle.gif',
+  'Seb.gif'
+];
 
+function retirerDanseursBlind() {
+
+  const groupe = document.getElementById('danseursBlindTest');
+
+  if (groupe) groupe.remove();
+}
+
+function afficherDanseursBlind() {
+
+  retirerDanseursBlind();
+
+  const ecran = document.getElementById('ecranBlindTest');
+
+  if (!ecran) return;
+
+  const groupe = document.createElement('div');
+
+  groupe.id = 'danseursBlindTest';
+
+  const fichiers = [
+    danseursBlind[(blindIndex * 2) % danseursBlind.length],
+    danseursBlind[(blindIndex * 2 + 1) % danseursBlind.length]
+  ];
+
+  fichiers.forEach(function(fichier, i) {
+
+    const danseur = document.createElement('img');
+
+    danseur.src = fichier;
+
+    danseur.style.cssText = `
+      position:absolute;
+      ${i === 0 ? 'left:3%' : 'right:3%'};
+      bottom:25%;
+      width:29%;
+      height:51%;
+      object-fit:contain;
+      object-position:center bottom;
+      pointer-events:none;
+    `;
+
+    groupe.appendChild(danseur);
+  });
+
+  ecran.appendChild(groupe);
+}
 function arreterAudioBlind() {
+  retirerDanseursBlind();
   clearTimeout(blindTimer);
 
   if (blindAudio) {
@@ -570,6 +629,17 @@ function jouerChansonBlind() {
   const audio = new Audio(chanson.fichier);
 
   blindAudio = audio;
+  audio.onplaying = function() {
+  if (blindAudio === audio) afficherDanseursBlind();
+};
+
+audio.onpause = function() {
+  if (blindAudio === audio) retirerDanseursBlind();
+};
+
+audio.onended = function() {
+  if (blindAudio === audio) retirerDanseursBlind();
+};
   audio.volume = 1;
 
   audio.play().catch(function(erreur) {
