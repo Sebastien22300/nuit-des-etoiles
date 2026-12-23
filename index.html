@@ -490,6 +490,122 @@ function lancerBlindTest() {
 
   document.body.appendChild(ecran);
 }
+  /* BLIND TEST - CHANSONS */
+
+const chansonsBlindTest = [
+  {
+    fichier: 'Yoyo.mp3',
+    titre: 'Sexy and I Know It',
+    artiste: 'LMFAO'
+  },
+  {
+    fichier: 'Nono.mp3',
+    titre: 'Mission Impossible',
+    artiste: 'Lalo Schifrin'
+  }
+];
+
+let blindIndex = 0;
+let blindAudio = null;
+let blindTimer = null;
+
+function arreterAudioBlind() {
+  clearTimeout(blindTimer);
+
+  if (blindAudio) {
+    blindAudio.pause();
+    blindAudio = null;
+  }
+}
+
+function afficherTexteBlind(texte) {
+
+  const ecran = document.getElementById('ecranBlindTest');
+  if (!ecran) return;
+
+  let panneau = document.getElementById('texteBlindTest');
+
+  if (!panneau) {
+
+    panneau = document.createElement('div');
+    panneau.id = 'texteBlindTest';
+
+    panneau.style.cssText = `
+      position:absolute;
+      bottom:8%;
+      left:10%;
+      width:80%;
+      padding:20px;
+      box-sizing:border-box;
+      background:rgba(0,0,20,0.88);
+      border:3px solid #00DFFF;
+      border-radius:20px;
+      box-shadow:0 0 25px #00DFFF;
+      color:#FFD700;
+      font:bold 3.5vw Arial,sans-serif;
+      text-align:center;
+      white-space:pre-line;
+    `;
+
+    ecran.appendChild(panneau);
+  }
+
+  panneau.textContent = texte;
+}
+
+function jouerChansonBlind() {
+
+  arreterAudioBlind();
+
+  const chanson = chansonsBlindTest[blindIndex];
+
+  if (!chanson) return;
+
+  afficherTexteBlind(
+    'EXTRAIT ' + (blindIndex + 1) +
+    ' / ' + chansonsBlindTest.length +
+    '\nÀ VOUS DE JOUER !'
+  );
+
+  const audio = new Audio(chanson.fichier);
+
+  blindAudio = audio;
+  audio.volume = 1;
+
+  audio.play().catch(function(erreur) {
+    if (blindAudio === audio) {
+      afficherTexteBlind('LECTURE AUDIO IMPOSSIBLE');
+    }
+  });
+
+  blindTimer = setTimeout(function() {
+    if (blindAudio === audio) audio.pause();
+  }, 20000);
+}
+
+function revelerReponseBlind() {
+
+  arreterAudioBlind();
+
+  const chanson = chansonsBlindTest[blindIndex];
+  if (!chanson) return;
+
+  afficherTexteBlind(
+    chanson.artiste + '\n' + chanson.titre
+  );
+}
+
+function chansonSuivanteBlind() {
+
+  arreterAudioBlind();
+
+  if (blindIndex < chansonsBlindTest.length - 1) {
+    blindIndex++;
+    jouerChansonBlind();
+  } else {
+    afficherTexteBlind('FIN DES EXTRAITS');
+  }
+}
   async function pollCommandes() {
   if (lectureCommandeEnCours) return;
   lectureCommandeEnCours = true;
@@ -516,10 +632,35 @@ function lancerBlindTest() {
 
     derniereCommande = cmd.timestamp;
     if (cmd.action === 'Blind Test Demarrer') {
+  blindIndex = 0;
   lancerBlindTest();
+  jouerChansonBlind();
   return;
 }
-    if (cmd.action === 'Blind Test Terminer') {
+
+if (cmd.action === 'Blind Test Reecouter') {
+  if (document.getElementById('ecranBlindTest')) {
+    jouerChansonBlind();
+  }
+  return;
+}
+
+if (cmd.action === 'Blind Test Reponse') {
+  if (document.getElementById('ecranBlindTest')) {
+    revelerReponseBlind();
+  }
+  return;
+}
+
+if (cmd.action === 'Blind Test Suivant') {
+  if (document.getElementById('ecranBlindTest')) {
+    chansonSuivanteBlind();
+  }
+  return;
+}
+
+if (cmd.action === 'Blind Test Terminer') {
+  arreterAudioBlind();
   const ecran = document.getElementById('ecranBlindTest');
   if (ecran) ecran.remove();
   return;
