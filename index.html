@@ -612,13 +612,14 @@ function lancerMusiques() {
 }
 
     @keyframes discoStrobo {
-  0%,100% { opacity:0; }
-  40%,60% { opacity:0.65; }
+  0%,20%,30%,40%,50%,60%,70%,80%,90%,100% {
+    opacity:0;
+  }
+  25%,45%,65%,85% {
+    opacity:1;
+  }
 }
-      0%,100% { opacity:0; }
-      8% { opacity:0.25; }
-      18% { opacity:0; }
-    }
+      
 
     @keyframes discoReflets {
       from { transform:rotate(0deg); }
