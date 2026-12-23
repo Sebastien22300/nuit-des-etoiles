@@ -466,7 +466,31 @@ async function pollTV(){
 let derniereCommande = null;
 let lectureCommandeEnCours = false;
 
-async function pollCommandes() {
+/* BLIND TEST - ECRAN TV */
+
+function lancerBlindTest() {
+
+  if (document.getElementById('ecranBlindTest')) return;
+
+  const ecran = document.createElement('div');
+
+  ecran.id = 'ecranBlindTest';
+
+  ecran.style.cssText = `
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:2147483647;
+    background:#08091c url('Blind_Test_Fond.png')
+      center center / contain no-repeat;
+    overflow:hidden;
+  `;
+
+  document.body.appendChild(ecran);
+}
+  async function pollCommandes() {
   if (lectureCommandeEnCours) return;
   lectureCommandeEnCours = true;
 
@@ -491,6 +515,15 @@ async function pollCommandes() {
     if (!cmd || cmd.timestamp <= derniereCommande) return;
 
     derniereCommande = cmd.timestamp;
+    if (cmd.action === 'Blind Test Demarrer') {
+  lancerBlindTest();
+  return;
+}
+    if (cmd.action === 'Blind Test Terminer') {
+  const ecran = document.getElementById('ecranBlindTest');
+  if (ecran) ecran.remove();
+  return;
+}
 if (cmd.action === 'Défilé des VIP') {
     defileVIP();
     return;
