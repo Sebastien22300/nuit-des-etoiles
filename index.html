@@ -414,15 +414,211 @@ async function displayArrival(p){
 }
   let defileEnCours = false;
 
+function afficherOuvertureVIP() {
+
+  const ancien = document.getElementById('ecranOuvertureVIP');
+  if (ancien) ancien.remove();
+
+  const ecran = document.createElement('div');
+  ecran.id = 'ecranOuvertureVIP';
+
+  ecran.style.cssText = `
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:2147483647;
+    background:
+      radial-gradient(ellipse at 20% 50%, #511588, transparent 55%),
+      radial-gradient(ellipse at 80% 50%, #0059DA, transparent 55%),
+      #030818;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-evenly;
+    overflow:hidden;
+    box-sizing:border-box;
+    padding:2vh 2vw;
+    font-family:Arial,sans-serif;
+  `;
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    @keyframes apparitionVIPFinal {
+      from {opacity:0; transform:scale(0.8);}
+      to {opacity:1; transform:scale(1);}
+    }
+
+    @keyframes cadreVIPFinal {
+      0%,100% {box-shadow:0 0 12px #FFD700;}
+      50% {box-shadow:0 0 25px #FFD700;}
+    }
+
+    @keyframes confettisVIPFinal {
+      from {transform:translateY(-10vh) rotate(0deg);}
+      to {transform:translateY(115vh) rotate(720deg);}
+    }
+  `;
+
+  ecran.appendChild(style);
+
+  const titre = document.createElement('div');
+  titre.textContent = '✨ BIENVENUE À TOUS ! ✨';
+
+  titre.style.cssText = `
+    color:#FFD700;
+    font:bold 4.5vw Arial;
+    text-align:center;
+    text-shadow:0 0 20px #FFAA00;
+  `;
+
+  ecran.appendChild(titre);
+
+  const lignes = document.createElement('div');
+
+  lignes.style.cssText = `
+    width:100%;
+    flex:1;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:2vh 0;
+  `;
+
+  ecran.appendChild(lignes);
+
+  const milieu = Math.ceil(people.length / 2);
+  const groupes = [
+    people.slice(0, milieu),
+    people.slice(milieu)
+  ];
+
+  groupes.forEach(function(groupe, ligneIndex) {
+
+    const ligne = document.createElement('div');
+
+    ligne.style.cssText = `
+      display:flex;
+      justify-content:center;
+      flex:1;
+      min-height:0;
+      width:100%;
+      padding:1vh 0;
+      box-sizing:border-box;
+    `;
+
+    lignes.appendChild(ligne);
+
+    groupe.forEach(function(p, i) {
+
+      const cadre = document.createElement('div');
+
+      cadre.style.cssText = `
+        width:${86 / milieu}%;
+        margin:0 0.8vw;
+        background:linear-gradient(145deg,#000000,#122044);
+        border:3px solid #FFD700;
+        border-radius:12px;
+        overflow:hidden;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        animation:
+          apparitionVIPFinal 0.6s
+          ${(ligneIndex * milieu + i) * 0.2}s both,
+          cadreVIPFinal 2.5s infinite;
+      `;
+
+      const photo = document.createElement('img');
+      photo.src = p.photo ||
+        (p.name === 'Sébastien' ? 'vip-portrait.png' : '');
+
+      photo.style.cssText = `
+        width:100%;
+        flex:1;
+        min-height:0;
+        object-fit:contain;
+        object-position:center bottom;
+      `;
+
+      cadre.appendChild(photo);
+
+      const nom = document.createElement('div');
+      nom.textContent = p.name;
+
+      nom.style.cssText = `
+        width:100%;
+        background:linear-gradient(90deg,#9B6800,#FFE786,#9B6800);
+        color:#000000;
+        font:bold 1.6vw Arial;
+        text-align:center;
+        padding:6px 0;
+      `;
+
+      cadre.appendChild(nom);
+      ligne.appendChild(cadre);
+
+    });
+  });
+
+  const message = document.createElement('div');
+
+  message.textContent =
+    '🏆 FESTIVAL OFFICIELLEMENT OUVERT ! 🏆';
+
+  message.style.cssText = `
+    color:#FFD700;
+    font:bold 3.4vw Arial;
+    text-align:center;
+    text-shadow:0 0 20px #FF8800;
+  `;
+
+  ecran.appendChild(message);
+
+  const couleurs = [
+    '#FFD700','#FFFFFF','#00DFFF',
+    '#FF00BD','#FF8800'
+  ];
+
+  for (let i = 0; i < 40; i++) {
+
+    const confetti = document.createElement('div');
+
+    confetti.style.cssText = `
+      position:absolute;
+      top:-20px;
+      left:${Math.random()*100}%;
+      width:10px;
+      height:16px;
+      background:${couleurs[i%5]};
+      pointer-events:none;
+      z-index:10;
+      animation:confettisVIPFinal
+        ${4+Math.random()*5}s linear
+        ${-Math.random()*8}s infinite;
+    `;
+
+    ecran.appendChild(confetti);
+  }
+
+  document.body.appendChild(ecran);
+}
+
 async function defileVIP() {
   if (defileEnCours) return;
   defileEnCours = true;
 
   try {
     for (const p of people) {
-  await displayArrival(p);
+      await displayArrival(p);
       await new Promise(resolve => setTimeout(resolve, 8000));
     }
+
+    afficherOuvertureVIP();
+
   } finally {
     defileEnCours = false;
   }
