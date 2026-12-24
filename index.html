@@ -582,7 +582,12 @@ function afficherDanseursBlind() {
       pointer-events:none;
     `;
 
-    groupe.appendChild(danseur);
+  if (fichier === 'yoyo2.gif') {
+  danseur.style.transform = 'scale(1.6)';
+  danseur.style.transformOrigin = 'center bottom';
+}
+
+groupe.appendChild(danseur);
   });
 
   ecran.appendChild(groupe);
@@ -1031,9 +1036,15 @@ membres.forEach(function(nom) {
     object-position:center bottom;
   `);
 
-  danseur.src = gifs[nom];
-  if (nom === 'Yohan') {
+danseur.src = gifs[nom];
+
+if (nom === 'Yohan') {
   danseur.style.transform = 'scale(1.6)';
+  danseur.style.transformOrigin = 'center bottom';
+}
+
+if (nom === 'Vanessa') {
+  danseur.style.transform = 'scale(0.75)';
   danseur.style.transformOrigin = 'center bottom';
 }
 });
