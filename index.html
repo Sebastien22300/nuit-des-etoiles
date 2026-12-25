@@ -3412,7 +3412,25 @@ if (cle === 'sunlight') {
     return;
   }
 }
+if (cle === 'femme_liberee') {
+  try {
+    const response = await fetch('Femme_liberee.json');
+    if (!response.ok) throw new Error('JSON introuvable');
 
+    const donnees = await response.json();
+
+    chanson = {
+      titre: 'Femme libérée',
+      artiste: 'Cookie Dingler',
+      fichier: 'Karaoke_Femme_liberee.mp3',
+      paroles: donnees.lines
+    };
+
+  } catch (erreur) {
+    console.error('Erreur karaoké Femme libérée :', erreur);
+    return;
+  }
+}
 if (!chanson || !Array.isArray(chanson.paroles)) return;
 
   const ecran = document.createElement('div');
