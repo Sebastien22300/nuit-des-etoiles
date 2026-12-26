@@ -1,0 +1,314 @@
+{
+  "title": "J'irai où tu iras",
+  "format": "karaoke",
+  "lines": [
+    {
+      "text": "Chez moi, les forêts se balancent",
+      "time": 5.92
+    },
+    {
+      "text": "Et les toits grattent le ciel",
+      "time": 7.93
+    },
+    {
+      "text": "Les eaux des torrents sont violence",
+      "time": 11.4
+    },
+    {
+      "text": "Et les neiges sont éternelles",
+      "time": 14.0
+    },
+    {
+      "text": "Chez moi, les loups sont à nos portes",
+      "time": 16.9
+    },
+    {
+      "text": "Et tous les enfants les comprennent",
+      "time": 18.94
+    },
+    {
+      "text": "On entend les cris de New York",
+      "time": 22.38
+    },
+    {
+      "text": "Et les bateaux sur la Seine",
+      "time": 24.3
+    },
+    {
+      "text": "Va pour tes forêts, tes loups, tes gratte-ciel",
+      "time": 27.85
+    },
+    {
+      "text": "Va pour les torrents, tes neiges éternelles",
+      "time": 30.63
+    },
+    {
+      "text": "J'habite où tes yeux brillent, où ton sang coule",
+      "time": 33.33
+    },
+    {
+      "text": "Où des bras me serrent",
+      "time": 35.77
+    },
+    {
+      "text": "J'irai où tu iras (ouh, ou-hou)",
+      "time": 38.22
+    },
+    {
+      "text": "Mon pays sera toi (ouh, ou-hou)",
+      "time": 40.5
+    },
+    {
+      "text": "J'irai où tu iras",
+      "time": 43.23
+    },
+    {
+      "text": "Qu'importe la place",
+      "time": 45.3
+    },
+    {
+      "text": "Qu'importe l'endroit",
+      "time": 46.55
+    },
+    {
+      "text": "Je veux des cocotiers, des plages",
+      "time": 49.67
+    },
+    {
+      "text": "Et des palmiers sous le vent",
+      "time": 52.1
+    },
+    {
+      "text": "Le feu du soleil au visage",
+      "time": 55.07
+    },
+    {
+      "text": "Et le bleu des océans (ouh-hou)",
+      "time": 57.38
+    },
+    {
+      "text": "Je veux des chameaux, des mirages",
+      "time": 60.52
+    },
+    {
+      "text": "Et des déserts envoûtants",
+      "time": 62.82
+    },
+    {
+      "text": "Des caravanes et des voyages",
+      "time": 65.95
+    },
+    {
+      "text": "Comme sur les dépliants",
+      "time": 68.35
+    },
+    {
+      "text": "Va pour tes cocotiers, tes rivages",
+      "time": 71.5
+    },
+    {
+      "text": "Va pour tes lagons, tout bleu balançant",
+      "time": 74.2
+    },
+    {
+      "text": "J'habite où l'amour est un village",
+      "time": 77.2
+    },
+    {
+      "text": "Là où l'on m'attend",
+      "time": 79.92
+    },
+    {
+      "text": "J'irai où tu iras (ouh, ou-hou)",
+      "time": 82.22
+    },
+    {
+      "text": "Mon pays sera toi (ouh, ou-hou)",
+      "time": 84.62
+    },
+    {
+      "text": "J'irai où tu iras",
+      "time": 87.28
+    },
+    {
+      "text": "Qu'importe la place",
+      "time": 89.42
+    },
+    {
+      "text": "Qu'importe l'endroit",
+      "time": 90.62
+    },
+    {
+      "text": "Prends tes clics et tes clacs, et tes rêves et ta vie",
+      "time": 93.27
+    },
+    {
+      "text": "Tes mots, tes tabernacles et ta langue d'ici",
+      "time": 96.0
+    },
+    {
+      "text": "L'escampette et la poudre et la fille de l'air",
+      "time": 98.74
+    },
+    {
+      "text": "Montre-moi tes Édens, montre-moi tes enfers",
+      "time": 101.48
+    },
+    {
+      "text": "Tes nord et puis tes sud et tes zestes d'ouest",
+      "time": 104.22
+    },
+    {
+      "text": "Prends tes clics et tes clacs (et tes rêves et ta vie)",
+      "time": 106.9
+    },
+    {
+      "text": "Tes mots, tes tabernacles (et ta langue d'ici)",
+      "time": 109.65
+    },
+    {
+      "text": "L'escampette et la poudre (et la fille de l'air)",
+      "time": 112.4
+    },
+    {
+      "text": "Montre-moi tes Édens (montre-moi tes enfers)",
+      "time": 115.15
+    },
+    {
+      "text": "Chez moi, les forêts se balancent",
+      "time": 119.2
+    },
+    {
+      "text": "Et les toits grattent le ciel",
+      "time": 121.65
+    },
+    {
+      "text": "Les eaux des torrents sont violence",
+      "time": 124.48
+    },
+    {
+      "text": "Et les neiges sont éternelles",
+      "time": 127.0
+    },
+    {
+      "text": "Chez moi, les loups sont à nos portes",
+      "time": 129.98
+    },
+    {
+      "text": "Et tous les enfants les comprennent",
+      "time": 132.5
+    },
+    {
+      "text": "On entend les cris de New York",
+      "time": 135.48
+    },
+    {
+      "text": "Et les bateaux sur la Seine",
+      "time": 137.93
+    },
+    {
+      "text": "Qu'importe, j'irai où bon te semble",
+      "time": 140.64
+    },
+    {
+      "text": "J'aime tes envies, j'aime ta lumière (ta lumière)",
+      "time": 143.13
+    },
+    {
+      "text": "Tous les paysages te ressemblent",
+      "time": 145.92
+    },
+    {
+      "text": "Quand tu les éclaires (quand tu les éclaires)",
+      "time": 148.45
+    },
+    {
+      "text": "J'irai où tu iras (ouh, ou-hou)",
+      "time": 151.35
+    },
+    {
+      "text": "Mon pays sera toi (ouh, ou-hou)",
+      "time": 154.0
+    },
+    {
+      "text": "J'irai où tu iras",
+      "time": 156.56
+    },
+    {
+      "text": "Qu'importe la place",
+      "time": 158.7
+    },
+    {
+      "text": "Qu'importe l'endroit (oh)",
+      "time": 159.86
+    },
+    {
+      "text": "J'irai où tu iras (ouh, ou-hou)",
+      "time": 162.25
+    },
+    {
+      "text": "Mon pays sera toi",
+      "time": 164.6
+    },
+    {
+      "text": "Qu'importe la place",
+      "time": 166.35
+    },
+    {
+      "text": "Qu'importe l'endroit (ouh, ou-hou)",
+      "time": 167.7
+    },
+    {
+      "text": "J'irai où tu iras (ouh, ou-hou)",
+      "time": 169.05
+    },
+    {
+      "text": "Mon pays sera toi",
+      "time": 171.65
+    },
+    {
+      "text": "Qu'importe la place",
+      "time": 173.18
+    },
+    {
+      "text": "Qu'importe l'endroit",
+      "time": 174.55
+    },
+    {
+      "text": "Mon pays sera toi (ouh, ou-hou)",
+      "time": 175.9
+    },
+    {
+      "text": "J'irai où tu iras",
+      "time": 178.55
+    },
+    {
+      "text": "Qu'importe la place",
+      "time": 180.05
+    },
+    {
+      "text": "Qu'importe l'endroit (ouh, ou-hou)",
+      "time": 181.4
+    },
+    {
+      "text": "Mon pays sera toi (ouh, ou-hou)",
+      "time": 182.75
+    },
+    {
+      "text": "J'irai où tu iras",
+      "time": 185.45
+    },
+    {
+      "text": "Qu'importe la place",
+      "time": 186.9
+    },
+    {
+      "text": "Qu'importe l'endroit",
+      "time": 188.25
+    }
+  ],
+  "audioNames": {
+    "vocal": "Céline Dion - J'irai où tu iras ft. Jean Jacques Goldman.mp3",
+    "instrumental": "J'irai où tu iras - Céline Dion & Jean-Jacques Goldman Karaoke Version KaraFun.mp3"
+  }
+}
