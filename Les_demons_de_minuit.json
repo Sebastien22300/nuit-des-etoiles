@@ -1,230 +1,182 @@
 {
   "title": "Les démons de minuit",
-  "format": "studio-karaoke-v1",
+  "format": "karaoke",
   "lines": [
     {
       "text": "Rue déserte",
-      "time": 24.87
+      "time": 23.85
     },
     {
       "text": "Dernière cigarette",
-      "time": 26.46
+      "time": 26.04
     },
     {
       "text": "Plus rien ne bouge",
-      "time": 28.24
+      "time": 27.74
     },
     {
       "text": "Juste un bar qui éclaire le trottoir",
-      "time": 33.11
+      "time": 32.27
     },
     {
       "text": "D'un néon rouge",
-      "time": 36.42
+      "time": 35.69
     },
     {
       "text": "J'ai besoin",
-      "time": 41.3
+      "time": 40.73
     },
     {
       "text": "De trouver quelqu'un",
-      "time": 42.85
+      "time": 42.9
     },
     {
       "text": "J'veux pas dormir",
-      "time": 44.64
+      "time": 44.1
     },
     {
       "text": "Je cherche un peu de chaleur",
-      "time": 49.44
+      "time": 48.74
     },
     {
       "text": "À mettre dans mon cœur",
-      "time": 52.26
+      "time": 51.6
     },
     {
       "text": "Ils m'entraînent au bout de la nuit",
-      "time": 56.65
+      "time": 55.98
     },
     {
       "text": "Les démons de minuit",
-      "time": 61.64
+      "time": 60.93
     },
     {
       "text": "M'entraînent jusqu'à l'insomnie",
-      "time": 65.22
+      "time": 64.46
     },
     {
       "text": "Les fantômes de l'ennui",
-      "time": 69.8
+      "time": 69.1
     },
     {
       "text": "Dans mon verre",
-      "time": 82.05
+      "time": 81.08
     },
     {
       "text": "Je regarde la mer",
-      "time": 83.69
+      "time": 83.09
     },
     {
       "text": "Qui se balance (qui se balance)",
-      "time": 85.51
+      "time": 85.0
     },
     {
       "text": "J'veux un disque",
-      "time": 90.22
+      "time": 89.14
     },
     {
       "text": "De Funky Music",
-      "time": 91.86
+      "time": 91.31
     },
     {
       "text": "Faut que ça danse (faut que ça danse)",
-      "time": 93.71
+      "time": 93.33
     },
     {
       "text": "J'aime cette fille",
-      "time": 98.4
+      "time": 97.62
     },
     {
       "text": "Sur talons-aiguilles",
-      "time": 100.01
+      "time": 99.53
     },
     {
       "text": "Qui se déhanche",
-      "time": 101.82
+      "time": 101.44
     },
     {
       "text": "Ça met un peu de chaleur",
-      "time": 106.58
+      "time": 106.0
     },
     {
       "text": "Au fond de mon cœur",
-      "time": 109.41
+      "time": 108.75
     },
     {
       "text": "Ils m'entraînent au bout de la nuit",
-      "time": 113.83
+      "time": 113.16
     },
     {
       "text": "Les démons de minuit",
-      "time": 118.82
+      "time": 118.03
     },
     {
       "text": "M'entraînent jusqu'à l'insomnie",
-      "time": 122.41
+      "time": 121.87
     },
     {
       "text": "Les fantômes de l'ennui",
-      "time": 127.01
+      "time": 126.33
     },
     {
       "text": "Ils m'entraînent au bout de la nuit",
-      "time": 130.13
+      "time": 129.49
     },
     {
       "text": "Les démons de minuit",
-      "time": 135.11
+      "time": 134.42
     },
     {
       "text": "M'entraînent jusqu'à l'insomnie",
-      "time": 138.68
+      "time": 138.02
     },
     {
       "text": "Les fantômes de l'ennui",
-      "time": 143.29
+      "time": 142.74
     },
     {
       "text": "J'aime cette fille",
-      "time": 147.41
+      "time": 146.82
     },
     {
       "text": "Ses talons-aiguilles",
-      "time": 149.04
+      "time": 148.64
     },
     {
       "text": "Qui se déhanche",
-      "time": 150.82
+      "time": 150.42
     },
     {
       "text": "Ça met un peu de chaleur",
-      "time": 155.59
+      "time": 154.99
     },
     {
       "text": "Au fond de mon cœur",
-      "time": 158.47
+      "time": 157.96
     },
     {
       "text": "Ils m'entraînent au bout de la nuit",
-      "time": 187.63
+      "time": 186.85
     },
     {
       "text": "(Jusqu'au bout de la nuit)",
-      "time": 191.35
+      "time": 190.72
     },
     {
       "text": "Les démons de minuit",
-      "time": 193.22
+      "time": 192.58
     },
     {
       "text": "M'entraînent jusqu'à l'insomnie (ils m'entraînent)",
-      "time": 195.87
+      "time": 195.3
     },
     {
       "text": "Les fantômes de l'ennui",
-      "time": 200.41
+      "time": 199.84
     }
   ],
   "audioNames": {
     "vocal": "Images - Les démons de minuit (Clip officiel HD).mp3",
     "instrumental": "Karaoké Les démons de minuit - Images.mp3"
-  },
-  "lyrics": "Rue déserte\nDernière cigarette\nPlus rien ne bouge\nJuste un bar qui éclaire le trottoir\nD'un néon rouge\nJ'ai besoin\nDe trouver quelqu'un\nJ'veux pas dormir\nJe cherche un peu de chaleur\nÀ mettre dans mon cœur\nIls m'entraînent au bout de la nuit\nLes démons de minuit\nM'entraînent jusqu'à l'insomnie\nLes fantômes de l'ennui\nDans mon verre\nJe regarde la mer\nQui se balance (qui se balance)\nJ'veux un disque\nDe Funky Music\nFaut que ça danse (faut que ça danse)\nJ'aime cette fille\nSur talons-aiguilles\nQui se déhanche\nÇa met un peu de chaleur\nAu fond de mon cœur\nIls m'entraînent au bout de la nuit\nLes démons de minuit\nM'entraînent jusqu'à l'insomnie\nLes fantômes de l'ennui\nIls m'entraînent au bout de la nuit\nLes démons de minuit\nM'entraînent jusqu'à l'insomnie\nLes fantômes de l'ennui\nJ'aime cette fille\nSes talons-aiguilles\nQui se déhanche\nÇa met un peu de chaleur\nAu fond de mon cœur\nIls m'entraînent au bout de la nuit\n(Jusqu'au bout de la nuit)\nLes démons de minuit\nM'entraînent jusqu'à l'insomnie (ils m'entraînent)\nLes fantômes de l'ennui",
-  "index": 43,
-  "offset": 0,
-  "rawTimes": [
-    24.87,
-    26.46,
-    28.24,
-    33.11,
-    36.42,
-    41.3,
-    42.85,
-    44.64,
-    49.44,
-    52.26,
-    56.65,
-    61.64,
-    65.22,
-    69.8,
-    82.05,
-    83.69,
-    85.51,
-    90.22,
-    91.86,
-    93.71,
-    98.4,
-    100.01,
-    101.82,
-    106.58,
-    109.41,
-    113.83,
-    118.82,
-    122.41,
-    127.01,
-    130.13,
-    135.11,
-    138.68,
-    143.29,
-    147.41,
-    149.04,
-    150.82,
-    155.59,
-    158.47,
-    187.63,
-    191.35,
-    193.22,
-    195.87,
-    200.41
-  ]
+  }
 }
