@@ -3463,7 +3463,25 @@ if (nouveauxKaraokes[cle]) {
     return;
   }
 }
+if (cle === 'demons') {
+  try {
+    const response = await fetch('Les_demons_de_minuit.json?v=2');
+    if (!response.ok) throw new Error('JSON introuvable');
 
+    const donnees = await response.json();
+
+    chanson = {
+      titre: 'Les démons de minuit',
+      artiste: 'Images',
+      fichier: 'Karaoke_Demons.mp3',
+      paroles: donnees.lines
+    };
+
+  } catch (erreur) {
+    console.error('Erreur karaoké Démons :', erreur);
+    return;
+  }
+}
 if (!chanson || !Array.isArray(chanson.paroles)) return;
   const ecran = document.createElement('div');
   ecran.id = 'karaokeScreen';
