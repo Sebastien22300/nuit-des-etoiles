@@ -3446,7 +3446,7 @@ if (nouveauxKaraokes[cle]) {
   const infos = nouveauxKaraokes[cle];
 
   try {
-    const response = await fetch(infos[2] + '.json');
+    const response = await fetch(infos[2] + '.json' + ((cle === 'ausoleil' || cle === 'femmelikeu') ? '?v=2' : ''));
     if (!response.ok) throw new Error('JSON introuvable');
 
     const donnees = await response.json();
