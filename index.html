@@ -3431,8 +3431,40 @@ if (cle === 'femme_liberee') {
     return;
   }
 }
-if (!chanson || !Array.isArray(chanson.paroles)) return;
+const nouveauxKaraokes = {
+  souslevent: ['Sous le vent', 'Garou et Céline Dion', 'Sous_le_vent'],
+  sardines: ['Les Sardines', 'Patrick Sébastien', 'Les_sardines'],
+  jetedonne: ['Je te donne', 'Goldman et Michael Jones', 'Je_te_donne'],
+  jtemmene: ["J't'emmène au vent", 'Louise Attaque', 'J_t_emmene_au_vent'],
+  jirai: ["J'irai où tu iras", 'Céline Dion et Goldman', 'J_irai_ou_tu_iras'],
+  femmelikeu: ['Femme Like U', 'K-Maro', 'Femme_like_u'],
+  ausoleil: ['Au soleil', 'Jenifer', 'Au_soleil'],
+  maphilosophie: ['Ma philosophie', 'Amel Bent', 'Ma_philosophie']
+};
 
+if (nouveauxKaraokes[cle]) {
+  const infos = nouveauxKaraokes[cle];
+
+  try {
+    const response = await fetch(infos[2] + '.json');
+    if (!response.ok) throw new Error('JSON introuvable');
+
+    const donnees = await response.json();
+
+    chanson = {
+      titre: infos[0],
+      artiste: infos[1],
+      fichier: 'Karaoke_' + infos[2] + '.mp3',
+      paroles: donnees.lines
+    };
+
+  } catch (erreur) {
+    console.error('Erreur karaoké :', erreur);
+    return;
+  }
+}
+
+if (!chanson || !Array.isArray(chanson.paroles)) return;
   const ecran = document.createElement('div');
   ecran.id = 'karaokeScreen';
 
